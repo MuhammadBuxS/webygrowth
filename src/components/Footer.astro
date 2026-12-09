@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import MailLink from './MailLink.astro';
 import Icon from './Icon.astro';
-import { NAV_SERVICES, NAV_INDUSTRIES, SITE, waLink, mailLink } from '../data/site';
+import { NAV_SERVICES, NAV_INDUSTRIES, NAV_LOCATIONS, SITE, waLink, mailLink } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="ftr dark noise">
@@ -36,7 +36,15 @@ const year = new Date().getFullYear();
       </div>
       <div>
         <p class="ftr__h">Industries</p>
-        <ul>{NAV_INDUSTRIES.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+        <ul>{NAV_INDUSTRIES.slice(0, 6).map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <p class="ftr__h">More industries</p>
+        <ul>{NAV_INDUSTRIES.slice(6).map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <p class="ftr__h">Areas covered</p>
+        <ul>{NAV_LOCATIONS.map((s) => <li><a href={s.href}>Web design {s.label}</a></li>)}</ul>
       </div>
       <div>
         <p class="ftr__h">Company</p>
@@ -67,7 +75,7 @@ const year = new Date().getFullYear();
   .ftr__cta .eyebrow { margin-bottom: 22px; }
   .ftr__cta-side { display: grid; gap: 28px; }
   .ftr__btns { display: flex; flex-wrap: wrap; gap: 12px; }
-  .ftr__grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding-block: 70px 40px; position: relative; }
+  .ftr__grid { display: grid; grid-template-columns: 1.5fr repeat(5, minmax(0, 1fr)); gap: 32px 26px; padding-block: 70px 40px; position: relative; }
   .ftr__brand { display: grid; gap: 18px; align-content: start; max-width: 380px; }
   .ftr__brand p { font-size: .95rem; }
   .ftr__loc { display: flex; align-items: center; gap: 10px; color: #d7dbea; }
@@ -87,10 +95,12 @@ const year = new Date().getFullYear();
     user-select: none;
   }
   .ftr__bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 26px 34px; border-top: 1px solid var(--line-dark); color: #6f7489; font-size: .88rem; }
+  @media (max-width: 1150px) { .ftr__grid { grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 900px) {
     .ftr__cta { grid-template-columns: 1fr; }
     .ftr__grid { grid-template-columns: 1fr 1fr; }
     .ftr__brand { grid-column: 1 / -1; }
   }
+  @media (max-width: 520px) { .ftr__grid { grid-template-columns: 1fr; } }
   @media (max-width: 480px) { .ftr__btns .btn { width: 100%; } }
 </style>

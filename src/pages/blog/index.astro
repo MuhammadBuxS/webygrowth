@@ -20,11 +20,24 @@ const schema = [
     description: 'Practical web design, ecommerce and SEO advice for UK small businesses.',
     url: `${SITE.url}/blog/`,
     publisher: { '@id': `${SITE.url}/#organization` },
-    blogPost: posts.slice(0, 10).map((p) => ({
+    blogPost: posts.slice(0, 20).map((p) => ({
       '@type': 'BlogPosting',
       headline: p.data.title,
       url: `${SITE.url}/blog/${p.id}/`,
       datePublished: p.data.pubDate.toISOString(),
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'WebyGrowth guides',
+    itemListOrder: 'https://schema.org/ItemListOrderDescending',
+    numberOfItems: posts.length,
+    itemListElement: posts.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${SITE.url}/blog/${p.id}/`,
+      name: p.data.title,
     })),
   },
 ];

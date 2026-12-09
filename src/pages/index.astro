@@ -9,6 +9,7 @@ import { SERVICES, INDUSTRIES } from '../data/pages';
 import { HOME_FAQS, SITE, waLink, mailLink } from '../data/site';
 import BlogCard from '../components/BlogCard.astro';
 import { getPosts } from '../lib/posts';
+import { LOCATIONS } from '../data/locations';
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -19,7 +20,9 @@ const faqSchema = {
 const bySlug = (s: string) => SERVICES.find((p) => p.slug === s)!;
 const marquee = ['WordPress', 'Shopify', 'WooCommerce', 'Technical SEO', 'Local SEO', 'Core Web Vitals', 'Store Migrations', 'Conversion Design', 'Mobile First', 'Schema Markup'];
 const latestPosts = (await getPosts()).slice(0, 3);
-const otherIndustries = ['Plumbers', 'Electricians', 'Builders', 'Beauty Salons', 'Contractors', 'Home Improvement', 'Ecommerce Brands', 'Local Services'];
+const FEATURED_INDUSTRIES = ['roofing-website-design', 'cleaning-website-design', 'dental-website-design', 'restaurant-website-design'];
+const featuredIndustries = INDUSTRIES.filter((p) => FEATURED_INDUSTRIES.includes(p.slug));
+const moreIndustries = INDUSTRIES.filter((p) => !FEATURED_INDUSTRIES.includes(p.slug));
 ---
 <BaseLayout
   title="WebyGrowth | Web Design Agency UK for Small Businesses"
@@ -210,7 +213,7 @@ const otherIndustries = ['Plumbers', 'Electricians', 'Builders', 'Beauty Salons'
       </div>
 
       <div class="ind__grid">
-        {INDUSTRIES.map((p, i) => (
+        {featuredIndustries.map((p, i) => (
           <a href={`/${p.slug}/`} class="ind reveal" style={`--d:${i * 0.06}s; --h:${p.mock.hue}`}>
             <div class="ind__vis">
               <SiteMock compact brand={p.mock.brand} headline={p.mock.headline} cta={p.mock.cta} hue={p.mock.hue} />
@@ -228,7 +231,28 @@ const otherIndustries = ['Plumbers', 'Electricians', 'Builders', 'Beauty Salons'
 
       <div class="ind__more reveal">
         <span class="muted">Also building for</span>
-        {otherIndustries.map((x) => <span class="tag">{x}</span>)}
+        {moreIndustries.map((p) => <a class="tag tag--link" href={`/${p.slug}/`}>{p.label.replace(' Website Design', '').replace(' Design', '')}</a>)}
+        <a class="tag tag--link" href="/services/">All industries</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section homelocs" aria-labelledby="homelocs-title">
+    <div class="container">
+      <div class="sec-head split">
+        <div>
+          <p class="eyebrow reveal">Where we work</p>
+          <h2 id="homelocs-title" class="display-lg reveal" style="--d:.05s">Working with businesses <span class="serif-i">across the UK</span></h2>
+        </div>
+        <p class="lead reveal" style="--d:.1s">Consultations happen by phone, email and video call, so your location is never the limit.</p>
+      </div>
+      <div class="homelocs__grid">
+        {LOCATIONS.map((l, i) => (
+          <a class="homeloc reveal" href={`/${l.slug}/`} style={`--d:${(i % 6) * 0.04}s`}>
+            <Icon name="pin" size={18} />
+            <span><strong>{l.city}</strong><small>{l.region}</small></span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -375,6 +399,17 @@ const otherIndustries = ['Plumbers', 'Electricians', 'Builders', 'Beauty Salons'
   .v { background: var(--lime); color: var(--ink); }
   @media (max-width: 760px) { .compare__grid { grid-template-columns: 1fr; } }
 
+  /* LOCATIONS */
+  .homelocs { background: var(--paper); }
+  .homelocs__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .homeloc { display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-radius: 18px; background: #fff; border: 1px solid var(--line); transition: transform .5s var(--ease), box-shadow .4s var(--ease), border-color .3s, opacity 1s var(--ease); }
+  .homeloc.in:hover { transform: translateY(-4px); border-color: rgba(37,99,235,.35); box-shadow: 0 24px 46px -28px rgba(10,20,60,.3); }
+  .homeloc :global(svg) { color: var(--blue); flex-shrink: 0; }
+  .homeloc strong { display: block; font-size: 1rem; letter-spacing: -.01em; }
+  .homeloc small { color: var(--muted); font-size: .8rem; }
+  @media (max-width: 1100px) { .homelocs__grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 620px) { .homelocs__grid { grid-template-columns: 1fr 1fr; } }
+
   /* INSIGHTS */
   .insights { background: #fff; }
   .ins__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -395,5 +430,7 @@ const otherIndustries = ['Plumbers', 'Electricians', 'Builders', 'Beauty Salons'
   .ind__more { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .ind__more .muted { margin-right: 8px; font-size: .95rem; }
   .tag { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: .9rem; font-weight: 500; }
+  .tag--link { transition: border-color .3s, color .3s, transform .3s var(--ease); }
+  .tag--link:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
   @media (max-width: 800px) { .ind__grid { grid-template-columns: 1fr; } }
 </style>

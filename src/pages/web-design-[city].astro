@@ -1,0 +1,259 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Process from '../components/Process.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Faq from '../components/Faq.astro';
+import BlogCard from '../components/BlogCard.astro';
+import { LOCATIONS, type LocationPage } from '../data/locations';
+import { PAGES } from '../data/pages';
+import { SITE, waLink } from '../data/site';
+import { getPosts } from '../lib/posts';
+
+export function getStaticPaths() {
+  return LOCATIONS.map((loc) => ({
+    params: { city: loc.slug.replace(/^web-design-/, '') },
+    props: { loc },
+  }));
+}
+
+const { loc } = Astro.props as { loc: LocationPage };
+const url = `${SITE.url}/${loc.slug}/`;
+const allPosts = await getPosts();
+const guides = allPosts.slice(0, 3);
+const otherLocations = LOCATIONS.filter((l) => l.slug !== loc.slug);
+const waMsg = `Hi WebyGrowth, I run a business in ${loc.city} and I'd like to discuss a website.`;
+const iconFor = (href: string) => PAGES.find((p) => `/${p.slug}/` === href)?.icon ?? 'layers';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `Web design in ${loc.city}`,
+    serviceType: 'Web design and SEO',
+    description: loc.quickAnswer,
+    url,
+    provider: { '@id': `${SITE.url}/#organization` },
+    areaServed: [
+      { '@type': 'City', name: loc.city, containedInPlace: { '@type': 'AdministrativeArea', name: loc.region } },
+      ...loc.areas.slice(0, 10).map((a) => ({ '@type': 'Place', name: a })),
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `Services for ${loc.city} businesses`,
+      itemListElement: loc.sectors.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: s.name, url: `${SITE.url}${s.href}` },
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: loc.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const crumbs = [
+  { name: 'Locations', path: '/services/' },
+  { name: loc.city, path: `/${loc.slug}/` },
+];
+---
+<BaseLayout title={loc.metaTitle} description={loc.metaDescription} crumbs={crumbs} schema={schema}>
+  <section class="lhero dark noise">
+    <div class="grid-bg"></div>
+    <div class="glow" style="width:620px;height:620px;background:#2563eb;left:50%;top:-340px;transform:translateX(-50%);opacity:.4"></div>
+    <div class="container lhero__inner">
+      <nav class="crumbs rise" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><a href="/services/">Services</a><span>/</span><span aria-current="page">{loc.city}</span>
+      </nav>
+      <p class="eyebrow rise" style="--d:.04s">Web design in {loc.city}</p>
+      <h1 class="display-lg rise" style="--d:.08s">{loc.h1} <span class="grad-text">{loc.h1Accent}</span></h1>
+      <p class="lead rise" style="--d:.12s">{loc.intro}</p>
+      <div class="quick rise" style="--d:.14s">
+        <p class="quick__k">Quick answer</p>
+        <p>{loc.quickAnswer}</p>
+      </div>
+      <div class="lhero__ctas rise" style="--d:.16s">
+        <a class="btn btn-wa" href={waLink(waMsg)} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> Chat on WhatsApp</a>
+        <a class="btn btn-ghost" href="/free-website-audit/">Get a free website audit</a>
+      </div>
+      <ul class="lhero__chips rise" style="--d:.2s">
+        <li><Icon name="check" size={14} stroke={2.6} /> {loc.region}</li>
+        <li><Icon name="check" size={14} stroke={2.6} /> 2–4 week builds</li>
+        <li><Icon name="check" size={14} stroke={2.6} /> Fixed, clear quotes</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section lcontext">
+    <div class="container lcontext__grid">
+      <div class="lcontext__head">
+        <p class="eyebrow reveal">The local picture</p>
+        <h2 class="display-md reveal" style="--d:.05s">What websites need to do in {loc.city}</h2>
+      </div>
+      <div class="lcontext__body">
+        {loc.localContext.map((para, i) => <p class="reveal" style={`--d:${i * 0.05}s`}>{para}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section lsectors" aria-labelledby="sectors-title">
+    <div class="container">
+      <div class="sec-head split">
+        <div>
+          <p class="eyebrow reveal">Who we build for</p>
+          <h2 id="sectors-title" class="display-lg reveal" style="--d:.05s">{loc.city} businesses we <span class="serif-i">know well</span></h2>
+        </div>
+        <p class="lead reveal" style="--d:.1s">Each of these has a different buying journey, so each gets a different website structure.</p>
+      </div>
+      <div class="lsectors__grid">
+        {loc.sectors.map((s, i) => (
+          <a class="card lsector reveal" href={s.href} style={`--d:${(i % 3) * 0.06}s`}>
+            <span class="icon-badge"><Icon name={iconFor(s.href)} /></span>
+            <h3>{s.name}</h3>
+            <p class="muted">{s.text}</p>
+            <span class="lsector__go">See the service <Icon name="arrow" size={15} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark lwhy noise" aria-labelledby="why-title">
+    <div class="glow" style="width:520px;height:520px;background:#7c3aed;right:-200px;bottom:-120px;opacity:.25"></div>
+    <div class="container lwhy__grid">
+      <div class="lwhy__head">
+        <p class="eyebrow reveal">Working with us</p>
+        <h2 id="why-title" class="display-lg reveal" style="--d:.05s">How we work with <span class="grad-text">{loc.city} businesses</span></h2>
+        <p class="lead reveal" style="--d:.1s">Consultations happen by phone, email and video call, so the work fits around your week rather than interrupting it.</p>
+        <a class="btn btn-light reveal" style="--d:.14s" href="/contact/">Start your project <span class="arrow"><Icon name="arrow" size={16} /></span></a>
+      </div>
+      <ul class="lwhy__list">
+        {loc.whyPoints.map((w, i) => (
+          <li class="reveal" style={`--d:${i * 0.06}s`}>
+            <span class="lwhy__n">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3>{w.title}</h3><p class="muted">{w.text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section lareas" aria-labelledby="areas-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow reveal">Areas covered</p>
+        <h2 id="areas-title" class="display-md reveal">Businesses across {loc.region}</h2>
+        <p class="lead reveal">We work with businesses in and around {loc.city}, including:</p>
+      </div>
+      <div class="lareas__tags reveal">
+        {loc.areas.map((a) => <span class="tag">{a}</span>)}
+      </div>
+      <p class="lareas__note reveal">Elsewhere in the UK? That is fine too — <a href="/contact/">tell us where you are</a> and what you need.</p>
+    </div>
+  </section>
+
+  <Process />
+  <Testimonials />
+  <Faq faqs={loc.faqs} title={`Web design in ${loc.city}: your questions`} />
+
+  {guides.length > 0 && (
+    <section class="section lguides">
+      <div class="container">
+        <div class="sec-head split">
+          <div>
+            <p class="eyebrow reveal">Free guides</p>
+            <h2 class="display-md reveal">Worth reading before you brief anyone</h2>
+          </div>
+          <a class="btn btn-ghost reveal" href="/blog/">All insights <Icon name="arrow" size={15} /></a>
+        </div>
+        <div class="lguides__grid">
+          {guides.map((p, i) => <BlogCard post={p} class="reveal" style={`--d:${i * 0.06}s`} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {otherLocations.length > 0 && (
+    <section class="section lother">
+      <div class="container">
+        <div class="sec-head">
+          <p class="eyebrow reveal">Other areas</p>
+          <h2 class="display-md reveal">Web design elsewhere in the UK</h2>
+        </div>
+        <div class="lother__grid">
+          {otherLocations.map((l, i) => (
+            <a class="card lother__card reveal" href={`/${l.slug}/`} style={`--d:${(i % 4) * 0.05}s`}>
+              <span class="icon-badge"><Icon name="pin" /></span>
+              <h3>{l.city}</h3>
+              <p class="muted">{l.region}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .lhero { position: relative; overflow: hidden; padding-top: clamp(130px, 15vw, 180px); padding-bottom: clamp(60px, 8vw, 100px); }
+  .lhero__inner { position: relative; display: grid; gap: 22px; justify-items: start; max-width: 920px; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: .85rem; color: #8a8fa3; }
+  .crumbs a:hover { color: #fff; }
+  .crumbs [aria-current] { color: #d7dbea; }
+  .quick { max-width: 62ch; padding: 18px 22px; border-radius: 16px; background: rgba(124,196,255,.08); border: 1px solid rgba(124,196,255,.22); border-left: 3px solid var(--sky); color: #dfe3ee; font-size: .98rem; line-height: 1.6; }
+  .quick__k { font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sky); margin-bottom: 6px; }
+  .lhero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .lhero__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; color: #b9bed0; font-size: .9rem; }
+  .lhero__chips li { display: flex; align-items: center; gap: 8px; }
+  .lhero__chips :global(svg) { color: var(--lime); }
+
+  .lcontext { background: #fff; }
+  .lcontext__grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(32px, 6vw, 90px); align-items: start; }
+  .lcontext__head { position: sticky; top: 120px; display: grid; gap: 16px; }
+  .lcontext__body { display: grid; gap: 20px; font-size: 1.06rem; line-height: 1.75; color: #22242e; max-width: 68ch; }
+  @media (max-width: 900px) { .lcontext__grid { grid-template-columns: 1fr; } .lcontext__head { position: static; } }
+
+  .lsectors { background: var(--paper); }
+  .lsectors__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .lsector { display: grid; gap: 12px; align-content: start; }
+  .lsector h3 { font-size: 1.3rem; margin-top: 10px; }
+  .lsector__go { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; color: var(--blue); margin-top: 6px; }
+  .lsector:hover .lsector__go :global(svg) { transform: translateX(4px); }
+  .lsector__go :global(svg) { transition: transform .3s; }
+  @media (max-width: 900px) { .lsectors__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .lsectors__grid { grid-template-columns: 1fr; } }
+
+  .lwhy { overflow: hidden; }
+  .lwhy__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px, 7vw, 100px); align-items: start; position: relative; }
+  .lwhy__head { display: grid; gap: 22px; justify-items: start; position: sticky; top: 130px; }
+  .lwhy__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .lwhy__list li { display: grid; grid-template-columns: auto 1fr; gap: 22px; padding: 26px; border-radius: var(--radius); background: rgba(255,255,255,.04); border: 1px solid var(--line-dark); }
+  .lwhy__n { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; letter-spacing: -.04em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lwhy__list h3 { font-size: 1.25rem; margin-bottom: 6px; }
+  @media (max-width: 900px) { .lwhy__grid { grid-template-columns: 1fr; } .lwhy__head { position: static; } }
+
+  .lareas { background: #fff; }
+  .lareas__tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font-size: .92rem; font-weight: 500; }
+  .lareas__note { margin-top: 26px; color: var(--muted); }
+  .lareas__note a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+
+  .lguides { background: var(--paper); }
+  .lguides__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 1000px) { .lguides__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 680px) { .lguides__grid { grid-template-columns: 1fr; } }
+
+  .lother { background: #fff; }
+  .lother__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .lother__card { display: grid; gap: 10px; align-content: start; }
+  .lother__card h3 { font-size: 1.2rem; margin-top: 8px; }
+  .lother__card p { font-size: .9rem; }
+  @media (max-width: 1000px) { .lother__grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 600px) { .lother__grid { grid-template-columns: 1fr 1fr; } }
+</style>

@@ -28,7 +28,11 @@ export const NAV_SERVICES: NavItem[] = [
   { label: 'WooCommerce Stores', href: '/woocommerce-store-design/', desc: 'Flexible stores you fully own' },
   { label: 'Shopify Stores', href: '/shopify-store-design/', desc: 'Premium, mobile-first shopping' },
   { label: 'Store Migrations', href: '/store-migrations/', desc: 'Switch platforms without losing SEO' },
+  { label: 'Ecommerce Websites', href: '/ecommerce-website-design/', desc: 'Not sure which platform? Start here' },
+  { label: 'Website Redesign', href: '/website-redesign/', desc: 'Rebuild without losing rankings' },
   { label: 'SEO Services', href: '/seo-services/', desc: 'Rank higher, get found locally' },
+  { label: 'Local SEO Services', href: '/local-seo-services/', desc: 'Win the map pack in your area' },
+  { label: 'Free Website Audit', href: '/free-website-audit/', desc: 'See what is costing you enquiries' },
 ];
 
 export const NAV_INDUSTRIES: NavItem[] = [
@@ -36,6 +40,21 @@ export const NAV_INDUSTRIES: NavItem[] = [
   { label: 'Cleaning Websites', href: '/cleaning-website-design/' },
   { label: 'Dental Websites', href: '/dental-website-design/' },
   { label: 'Restaurant Websites', href: '/restaurant-website-design/' },
+  { label: 'Carpet Cleaning', href: '/carpet-cleaning-website-design/' },
+  { label: 'Window Cleaning', href: '/window-cleaning-website-design/' },
+  { label: 'Plumber Websites', href: '/plumber-website-design/' },
+  { label: 'Electrician Websites', href: '/electrician-website-design/' },
+  { label: 'Builder Websites', href: '/builder-website-design/' },
+  { label: 'Beauty Salon Websites', href: '/beauty-salon-website-design/' },
+];
+
+export const NAV_LOCATIONS: NavItem[] = [
+  { label: 'London', href: '/web-design-london/' },
+  { label: 'Manchester', href: '/web-design-manchester/' },
+  { label: 'Birmingham', href: '/web-design-birmingham/' },
+  { label: 'Leeds', href: '/web-design-leeds/' },
+  { label: 'Bristol', href: '/web-design-bristol/' },
+  { label: 'Kent', href: '/web-design-kent/' },
 ];
 
 export const TESTIMONIALS = [

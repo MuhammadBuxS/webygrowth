@@ -5,12 +5,29 @@ import SiteMock from '../components/SiteMock.astro';
 import Process from '../components/Process.astro';
 import Faq from '../components/Faq.astro';
 import { SERVICES, INDUSTRIES } from '../data/pages';
-import { HOME_FAQS } from '../data/site';
+import { HOME_FAQS, SITE } from '../data/site';
+import { LOCATIONS } from '../data/locations';
+
+const serviceSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'WebyGrowth services',
+    numberOfItems: SERVICES.length + INDUSTRIES.length,
+    itemListElement: [...SERVICES, ...INDUSTRIES].map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${SITE.url}/${p.slug}/`,
+      name: p.label,
+    })),
+  },
+];
 ---
 <BaseLayout
   title="Web Design & SEO Services UK | WebyGrowth"
   description="WordPress websites, WooCommerce & Shopify stores, store migrations, SEO and industry websites for UK small businesses. Explore WebyGrowth's services."
   crumbs={[{ name: 'Services', path: '/services/' }]}
+  schema={serviceSchema}
 >
   <section class="shero dark noise">
     <div class="grid-bg"></div>
@@ -64,6 +81,28 @@ import { HOME_FAQS } from '../data/site';
     </div>
   </section>
 
+  <section class="section locs" aria-labelledby="locs-title">
+    <div class="container">
+      <div class="sec-head split">
+        <div>
+          <p class="eyebrow reveal">Areas we cover</p>
+          <h2 id="locs-title" class="display-lg reveal">Web design across <span class="serif-i">the UK</span></h2>
+        </div>
+        <p class="lead reveal">We work with businesses nationwide. These pages cover the areas we are asked about most.</p>
+      </div>
+      <div class="locs__grid">
+        {LOCATIONS.map((l, i) => (
+          <a class="card loc reveal" href={`/${l.slug}/`} style={`--d:${(i % 3) * 0.05}s`}>
+            <span class="icon-badge"><Icon name="pin" /></span>
+            <h3>Web design in {l.city}</h3>
+            <p class="muted">{l.region}</p>
+            <span class="loc__go">View <Icon name="arrow" size={15} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <Process />
   <Faq faqs={HOME_FAQS} />
 </BaseLayout>
@@ -86,6 +125,16 @@ import { HOME_FAQS } from '../data/site';
   .row__go { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); transition: all .4s var(--ease); background: #fff; }
   .row:hover .row__go { background: var(--blue); color: #fff; border-color: var(--blue); transform: rotate(45deg); }
   @media (max-width: 900px) { .row { grid-template-columns: 1fr auto; } .row__n, .row__tags { display: none; } }
+
+  .locs { background: #fff; }
+  .locs__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .loc { display: grid; gap: 10px; align-content: start; }
+  .loc h3 { font-size: 1.25rem; margin-top: 8px; }
+  .loc__go { display: inline-flex; gap: 7px; align-items: center; font-weight: 600; color: var(--blue); margin-top: 4px; }
+  .loc:hover .loc__go :global(svg) { transform: translateX(4px); }
+  .loc__go :global(svg) { transition: transform .3s; }
+  @media (max-width: 900px) { .locs__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .locs__grid { grid-template-columns: 1fr; } }
 
   .inds { overflow: hidden; }
   .inds__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; position: relative; }

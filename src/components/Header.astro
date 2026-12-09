@@ -1,13 +1,13 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { NAV_SERVICES, NAV_INDUSTRIES, waLink, mailLink } from '../data/site';
+import { NAV_SERVICES, NAV_INDUSTRIES, NAV_LOCATIONS, waLink, mailLink } from '../data/site';
 import { PAGES } from '../data/pages';
 
 const path = Astro.url.pathname;
 const iconFor = (href: string) => PAGES.find((p) => `/${p.slug}/` === href)?.icon ?? 'layers';
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
-const servicesActive = [...NAV_SERVICES, ...NAV_INDUSTRIES].some((i) => path.startsWith(i.href)) || path.startsWith('/services/');
+const servicesActive = [...NAV_SERVICES, ...NAV_INDUSTRIES, ...NAV_LOCATIONS].some((i) => path.startsWith(i.href)) || path.startsWith('/services/');
 ---
 <header class="hdr" data-hdr>
   <div class="hdr__inner">
@@ -31,15 +31,27 @@ const servicesActive = [...NAV_SERVICES, ...NAV_INDUSTRIES].some((i) => path.sta
           </div>
           <div class="mega__col mega__col--alt">
             <p class="mega__title">Industries</p>
-            {NAV_INDUSTRIES.map((s) => (
-              <a class="mega__link" href={s.href} role="menuitem">
-                <Icon name={iconFor(s.href)} size={16} /> {s.label}
-              </a>
-            ))}
+            <div class="mega__two">
+              {NAV_INDUSTRIES.map((s) => (
+                <a class="mega__link" href={s.href} role="menuitem">
+                  <Icon name={iconFor(s.href)} size={16} /> {s.label}
+                </a>
+              ))}
+            </div>
+          </div>
+          <div class="mega__col mega__col--alt">
+            <p class="mega__title">Areas we cover</p>
+            <div class="mega__two">
+              {NAV_LOCATIONS.map((s) => (
+                <a class="mega__link" href={s.href} role="menuitem">
+                  <Icon name="pin" size={16} /> {s.label}
+                </a>
+              ))}
+            </div>
             <a class="mega__link" href="/faq/" role="menuitem">
               <Icon name="quote" size={16} /> FAQs
             </a>
-            <a class="mega__promo" href={waLink("Hi WebyGrowth, I'd like a free website audit.")} target="_blank" rel="noopener">
+            <a class="mega__promo" href="/free-website-audit/">
               <span class="mega__promo-tag">Free</span>
               <strong>Website audit</strong>
               <small>See exactly what's costing you leads.</small>
@@ -84,6 +96,17 @@ const servicesActive = [...NAV_SERVICES, ...NAV_INDUSTRIES].some((i) => path.sta
               <a href={s.href} aria-current={isActive(s.href) ? 'page' : undefined}>
                 <span class="mob__ico"><Icon name={iconFor(s.href)} size={17} /></span>
                 <span><strong>{s.label}</strong></span>
+              </a>
+            ))}
+          </div>
+        </details>
+        <details class="mob__group">
+          <summary>Areas we cover <Icon name="chevron" size={18} stroke={2.2} /></summary>
+          <div class="mob__sub">
+            {NAV_LOCATIONS.map((s) => (
+              <a href={s.href} aria-current={isActive(s.href) ? 'page' : undefined}>
+                <span class="mob__ico"><Icon name="pin" size={17} /></span>
+                <span><strong>Web design in {s.label}</strong></span>
               </a>
             ))}
           </div>
@@ -151,8 +174,8 @@ const servicesActive = [...NAV_SERVICES, ...NAV_INDUSTRIES].some((i) => path.sta
   .has-menu:hover > a :global(svg), .has-menu:focus-within > a :global(svg) { transform: rotate(180deg); }
 
   .mega {
-    position: absolute; top: calc(100% + 14px); left: 50%; width: 700px;
-    display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; padding: 10px;
+    position: absolute; top: calc(100% + 14px); left: 50%; width: min(980px, calc(100vw - 48px));
+    display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 8px; padding: 10px;
     background: rgba(12, 14, 22, 0.96); border: 1px solid rgba(255,255,255,.1); border-radius: 24px;
     box-shadow: 0 40px 80px -20px rgba(0,0,0,.6); backdrop-filter: blur(20px);
     opacity: 0; visibility: hidden; transform: translate(-50%, 8px); transition: all .35s var(--ease);
@@ -161,13 +184,14 @@ const servicesActive = [...NAV_SERVICES, ...NAV_INDUSTRIES].some((i) => path.sta
   .has-menu:hover .mega, .has-menu:focus-within .mega { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
   .mega__col { padding: 12px; display: grid; gap: 2px; align-content: start; }
   .mega__col--alt { background: rgba(255,255,255,.03); border-radius: 16px; }
+  .mega__two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; }
   .mega__title { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #6f7489; font-weight: 600; margin: 4px 10px 10px; }
   .mega__item { display: flex; gap: 14px; align-items: center; padding: 10px; border-radius: 14px; transition: background .2s; }
   .mega__item:hover { background: rgba(255,255,255,.06); }
   .mega__item strong { display: block; font-size: .95rem; font-weight: 600; color: #fff; }
   .mega__item small { color: #8a8fa3; font-size: .82rem; }
   .mega__icon { width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; border-radius: 12px; background: rgba(59,130,246,.14); color: var(--sky); }
-  .mega__link { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 12px; font-size: .92rem; color: #c9cddb; transition: background .2s, color .2s; }
+  .mega__link { display: flex; gap: 9px; align-items: center; padding: 9px 10px; border-radius: 12px; font-size: .88rem; color: #c9cddb; transition: background .2s, color .2s; }
   .mega__link:hover { background: rgba(255,255,255,.06); color: #fff; }
   .mega__link :global(svg) { color: var(--sky); }
   .mega__promo { position: relative; margin-top: 10px; padding: 16px; border-radius: 14px; background: linear-gradient(135deg, #2563eb, #7c3aed); display: grid; gap: 2px; overflow: hidden; }

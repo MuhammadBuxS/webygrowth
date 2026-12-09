@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { SITE, HOME_FAQS, PROCESS } from '../data/site';
 import { SERVICES, INDUSTRIES } from '../data/pages';
+import { LOCATIONS } from '../data/locations';
 import { getPosts } from '../lib/posts';
 
 // llms.txt — a plain-text summary of the site for AI assistants (https://llmstxt.org).
@@ -25,6 +26,10 @@ ${SERVICES.map((s) => `- [${s.label}](${link(s.slug)}): ${s.short}`).join('\n')}
 ## Industry websites
 
 ${INDUSTRIES.map((s) => `- [${s.label}](${link(s.slug)}): ${s.short}`).join('\n')}
+
+## Areas we cover
+
+${LOCATIONS.map((l) => `- [Web design in ${l.city}](${SITE.url}/${l.slug}/): ${l.region}`).join('\n')}
 
 ## Process
 

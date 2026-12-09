@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { SITE, HOME_FAQS, PROCESS, TESTIMONIALS } from '../data/site';
 import { SERVICES, INDUSTRIES, PAGES } from '../data/pages';
 import { getPosts } from '../lib/posts';
+import { LOCATIONS } from '../data/locations';
 
 const NL = String.fromCharCode(10);
 
@@ -61,6 +62,10 @@ Last updated: ${new Date().toISOString().slice(0, 10)}
 ## Services
 
 ${servicesBlock}
+
+## Areas covered
+
+${LOCATIONS.map((l) => `### Web design in ${l.city} (${l.region})${NL}URL: ${SITE.url}/${l.slug}/${NL}${l.quickAnswer}${NL}Areas: ${l.areas.join(', ')}`).join(NL + NL)}
 
 ## Process
 
