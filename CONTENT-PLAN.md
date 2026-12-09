@@ -1,148 +1,120 @@
-# WebyGrowth SEO & Content Plan
+# WebyGrowth content plan
 
-Baseline when this plan started (Google Search Console, 3 months): **1.1K impressions, 2 clicks, average position 72.1**.
+Site architecture, publishing schedule and the rules for adding to it.
+Strategy and the Search Console data behind it: `SEO-STRATEGY.md`.
+Link building and reviews: `OFF-PAGE-PLAN.md`.
 
-Google already shows the site for commercial queries — it just ranks far down page 7+ because there was no content depth behind the service pages. Everything below targets queries the site *already* appears for.
+## Where things stand
 
----
+| | Count |
+|---|---|
+| Money pages (services + industries) | 19 |
+| Location pages | 6 |
+| Published guides | 20 |
+| Scheduled guides | 24 |
+| Total URLs in sitemap | 55 and growing as posts publish |
 
-## 1. Publishing schedule (live)
+## Publishing schedule
 
-Posts are markdown files in `src/content/blog/`. A post with a **future `pubDate` stays hidden** until that date, then appears automatically on the next daily rebuild (see §4).
+Guides publish themselves: a post with a future `pubDate` stays out of the build until that
+date, and the daily GitHub Action pings the Cloudflare deploy hook at 07:10 UTC.
 
-| Publish date | Post | Target query | Funnels to |
-|---|---|---|---|
-| 14 Oct 2026 | How to Build a High-Converting Cleaning Company Website | high converting cleaning websites | /cleaning-website-design/ |
-| 14 Oct 2026 | Roofing Website Builder vs Custom Website | roofing website builder | /roofing-website-design/ |
-| 14 Oct 2026 | Shopify Store Design: 12 Things High-Converting Stores Get Right | shopify store design | /shopify-store-design/ |
-| 14 Oct 2026 | How Much Does a Small Business Website Cost in the UK? | small business website cost uk | /wordpress-website-design/ |
-| 17 Oct 2026 | WooCommerce Store Design: A Practical Guide for UK Retailers | woocommerce store design | /woocommerce-store-design/ |
-| 20 Oct 2026 | Ecommerce Website Migration: The SEO-Safe Checklist | ecommerce website migration | /store-migrations/ |
-| 23 Oct 2026 | Local SEO for Tradesmen | local seo for tradesmen | /seo-services/ |
-| 26 Oct 2026 | Dental Website Design: Attract More Private Patients | dental website design | /dental-website-design/ |
-| 29 Oct 2026 | Restaurant Website Essentials That Actually Fill Tables | restaurant website design | /restaurant-website-design/ |
-| 1 Nov 2026 | Website Speed and Core Web Vitals | improve website speed small business | /wordpress-website-design/ |
-| 4 Nov 2026 | 15 Website Mistakes Quietly Costing You Enquiries | website mistakes losing leads | /services/ |
-| 7 Nov 2026 | Shopify Plus vs Shopify | shopify plus store design | /shopify-store-design/ |
+| Date | Guide |
+|---|---|
+| 9 Dec | Best roofing websites · Carpet cleaning marketing · WooCommerce vs Shopify · WordPress vs Wix vs Squarespace · Website audit checklist |
+| 11 Dec | Roofing SEO guide · Exterior cleaning marketing |
+| 13 Dec | WooCommerce speed optimisation · Dental SEO UK |
+| 15 Dec | Roofing website cost UK · Shopify SEO checklist |
+| 17 Dec | Commercial cleaning contracts · WooCommerce SEO guide |
+| 19 Dec | How to get roofing leads · Get more leads from your website |
+| 22 Dec | Cleaning company SEO · WordPress maintenance |
+| 29 Dec | Roofing Google Business Profile · WooCommerce checkout optimisation |
+| 5 Jan | Choosing a dental website company · Cleaning company website cost |
+| 8 Jan | Roofing website content guide · Shopify speed optimisation |
+| 12 Jan | Restaurant local SEO · WooCommerce website cost UK |
+| 15 Jan | WordPress security checklist · SEO website migration audit |
+| 19 Jan | Elementor vs Gutenberg · Choosing a restaurant web design company |
+| 22 Jan | Website redesign without losing rankings |
 
-### To add a post
+## Keyword map
+
+One page owns each query. Head terms sit on money pages; guides take the question, comparison
+and cost variants. Never write a second page for a keyword another page already targets —
+two pages competing for one query is worse than one page doing it properly.
+
+| Page | Owns |
+|---|---|
+| `/roofing-website-design/` | roofing website design, roofing web design, web design for roofing industry |
+| `/cleaning-website-design/` | cleaning company website design |
+| `/carpet-cleaning-website-design/` | carpet cleaning website design |
+| `/window-cleaning-website-design/` | window cleaning website design, exterior cleaning websites |
+| `/plumber-website-design/` | plumber website design |
+| `/electrician-website-design/` | electrician website design |
+| `/builder-website-design/` | builder website design |
+| `/beauty-salon-website-design/` | beauty salon website design |
+| `/dental-website-design/` | dental website design uk |
+| `/restaurant-website-design/` | restaurant website design uk |
+| `/wordpress-website-design/` | wordpress website design uk, wordpress web design uk |
+| `/woocommerce-store-design/` | woocommerce website design, woocommerce store design |
+| `/shopify-store-design/` | shopify store design uk |
+| `/ecommerce-website-design/` | ecommerce website design uk |
+| `/store-migrations/` | ecommerce store migration |
+| `/website-redesign/` | website redesign services uk |
+| `/seo-services/` | seo services for small business uk |
+| `/local-seo-services/` | local seo services uk |
+| `/free-website-audit/` | free website audit |
+| `/web-design-{city}/` | web design {city} |
+
+Each guide's primary keyword is in its `keyword` frontmatter field. `node check-content.mjs`
+fails if two posts ever claim the same one.
+
+## Adding a guide
+
 Create `src/content/blog/your-slug.md`:
 
 ```markdown
 ---
-title: "Post title"
-description: "Meta description, max 155 characters"
-keyword: "target search query"
-pubDate: 2026-11-10
+title: "Human-readable title"
+metaTitle: "Shorter title for search results"   # only if title > 47 chars
+description: "70–155 characters"
+keyword: "one primary query no other page targets"
+pubDate: 2027-02-02
 category: "Web Design"   # Web Design | Ecommerce | SEO | Industry Guides | Growth
 tags: ["Tag", "Tag"]
-relatedService: "wordpress-website-design"
+relatedService: "roofing-website-design"
 featured: false
 faqs:
   - q: "A question people actually search"
-    a: "A two-to-three sentence answer."
+    a: "Answer completely in the first 25–45 words, then add detail."
 ---
-
-Body in markdown. No H1 — the template adds the title.
 ```
 
-Commit and push. If `pubDate` is in the future, it publishes itself on that date.
+Writing rules live in `WRITING-BRIEF.md`. The short version: answer-first opening, H2s phrased
+as questions, 1,300–1,700 words, 5–6 internal links, 4 FAQs, no invented facts, British English.
 
----
+Then run the checks before committing:
 
-## 2. Keyword map (one page per intent — avoid two pages chasing the same query)
+```bash
+npm run build && node check-content.mjs
+```
 
-| Page | Primary query | Supporting queries |
-|---|---|---|
-| `/` | web design agency uk small business | website design for small business |
-| `/wordpress-website-design/` | wordpress website design uk | custom wordpress website, wordpress web designer uk |
-| `/woocommerce-store-design/` | woocommerce store design | woocommerce website developer uk |
-| `/shopify-store-design/` | shopify store design | shopify website design uk, shopify plus store design |
-| `/store-migrations/` | ecommerce store migration | woocommerce to shopify migration |
-| `/seo-services/` | seo services for small business uk | local seo services uk |
-| `/roofing-website-design/` | roofing website design | website builder for roofing company, web design roofing |
-| `/cleaning-website-design/` | cleaning company website design | website for my cleaning company |
-| `/dental-website-design/` | dental website design uk | websites for dentists |
-| `/restaurant-website-design/` | restaurant website design uk | website for my restaurant |
+## Next content, when these 30 are live
 
-Blog posts target the question/comparison versions of these queries and link up to the service page.
+Based on queries already showing in Search Console with impressions and no page behind them:
 
----
+1. Plumber SEO / how plumbers get leads (supports the new plumber page)
+2. Electrician website examples and EICR landing pages
+3. Beauty salon booking systems compared
+4. Builder website case-study structure
+5. "Web design [city]" pages for Glasgow, Edinburgh, Liverpool, Sheffield, Nottingham
+   — only once the existing six prove they rank; thin location pages hurt
+6. End-of-tenancy cleaning marketing (strong search demand inside the cleaning cluster)
+7. Google Business Profile guides for each trade, mirroring the roofing one
+8. Website speed for WordPress specifically (separate from the general Core Web Vitals guide)
 
-## 3. Next month's ideas (write these when the first 12 are live)
+## Monthly routine
 
-Pick based on what Search Console shows people actually searching for.
-
-1. WordPress vs Shopify for a UK small business
-2. How long does it take to build a website? (week-by-week)
-3. What to prepare before your web designer starts (content checklist)
-4. Google Business Profile optimisation for trades
-5. How to write service pages that rank and convert
-6. Plumber website design guide *(new industry page candidate)*
-7. Electrician website design guide *(new industry page candidate)*
-8. Beauty salon website design guide *(new industry page candidate)*
-9. Website maintenance: what actually needs doing monthly
-10. How to get reviews that help you rank locally
-11. Ecommerce product page checklist
-12. Signs your website needs a redesign
-
-**Location pages** are the other big opportunity: `/web-design-[city]/` for 5–10 UK cities you want work from. Only build them with genuinely different content per city — thin duplicated location pages hurt more than they help.
-
----
-
-## 4. How scheduled publishing works
-
-- Future-dated posts are filtered out at build time by `src/lib/posts.ts`.
-- `.github/workflows/scheduled-publish.yml` pings a Cloudflare deploy hook every day at 07:10 UTC, so the site rebuilds and the day's post goes live.
-- **One-time setup:** create a Deploy hook in Cloudflare Pages (Settings → Builds & deployments), then add it to GitHub as a repository secret named `CLOUDFLARE_DEPLOY_HOOK`.
-
----
-
-## 5. Ongoing routine
-
-**Weekly (20 minutes)**
-- Search Console → Performance: note new queries appearing. Any query with impressions but no clicks is a post waiting to be written.
-- Search Console → Pages: fix anything new under "Not indexed".
-
-**Monthly**
-- Publish 4–8 new posts (see §3).
-- Update the oldest posts with anything that changed; set `updatedDate` in the frontmatter.
-- Add internal links from new posts to older ones, and from service pages to the best posts.
-- Check Core Web Vitals and the top landing pages by enquiries.
-
-**Off-site (the part no website change can replace)**
-- Google Business Profile: complete it, post updates, collect reviews.
-- Get listed on trade directories and local business sites.
-- Ask every happy client for a review and a link.
-
----
-
-## 6. Answer Engine Optimisation (AEO) — how this site is set up for AI search
-
-AI assistants (ChatGPT, Claude, Perplexity, Google AI Overviews) answer by quoting short,
-self-contained passages. The site is built to make that easy:
-
-- **Answer-first writing.** Every FAQ answer opens with a complete 25–45 word response that
-  still makes sense quoted out of context, then adds detail. Keep this style for new content.
-- **`/faq/`** — one page holding every answer on the site, with FAQ structured data.
-- **Quick answer box** on each service page — a quotable summary of what the service is.
-- **`/llms.txt`** — short site summary for AI crawlers.
-- **`/llms-full.txt`** — the full knowledge base: entity facts, services, FAQs, contact details.
-- **`robots.txt`** explicitly allows AI crawlers (GPTBot, ClaudeBot, PerplexityBot and others).
-- **Organisation schema** lists services, UK coverage, contact methods and areas of expertise.
-
-### Rules when adding content
-1. Answer the question in the first sentence. Never bury it after a preamble.
-2. Name the entity: write "WebyGrowth" and "UK", not "we" alone, in anything meant to be quoted.
-3. Use real question phrasing as headings.
-4. State facts that can be checked (timelines, what's included, how quoting works).
-5. Never claim "best", "number one" or "award-winning" without evidence — AI systems and Google
-   discount unverifiable superlatives, and fabricated credentials are a spam-policy risk.
-
-### Still worth adding (needs your input)
-- **A location.** "Where is WebyGrowth based?" currently has no answer. A town or city, even
-  "based in X, serving the whole UK", is a strong entity signal for both Google and AI engines.
-- **Social profiles** (LinkedIn, Facebook, Instagram) to add as `sameAs` in the schema — these
-  are how search engines confirm a business is real.
-- **A Google Business Profile**, which feeds both local search and AI answers.
-- **Named author/founder** on the About page — a real person adds experience signals.
+- **Search Console → Performance**: any query with impressions and no clicks is a brief.
+- **Search Console → Pages**: fix anything new under "Not indexed".
+- Update the oldest guides, set `updatedDate`, and add links from new guides to old ones.
+- `node audit.mjs` for a full technical crawl, `node check-content.mjs` for content checks.
