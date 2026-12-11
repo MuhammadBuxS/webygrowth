@@ -50,7 +50,7 @@ can buy with ten minutes.
 
 1. Go to **Bing Webmaster Tools → Sitemaps → Submit sitemap**
 2. Enter: `https://webygrowth.com/sitemap-index.xml`
-3. Then **Settings → IndexNow** and confirm the key `ef2a95a6c90c4d3363ca7c9db943115a` is detected.
+3. Then **Settings → IndexNow** and confirm the key `b1e09b062a9349378ac1173e9b131a7e` is detected.
 
 While you are there, use **URL Submission** for the pages you most want found:
 the homepage, `/roofing-website-design/`, `/woocommerce-store-design/`, `/knowledge-base/`
