@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { KB_TOPICS, GLOSSARY } from '../../data/kb';
+import { SITE } from '../../data/site';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+const latest = posts.slice(0, 3);
+const topicIcon: Record<string, string> = {
+  'web-design': 'layers',
+  ecommerce: 'cart',
+  seo: 'search',
+  'local-seo': 'pin',
+  'website-platforms': 'code',
+};
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${SITE.url}/knowledge-base/#collection`,
+    name: 'WebyGrowth Knowledge Base',
+    description:
+      'Plain-English reference on web design, ecommerce, SEO and local search for UK small businesses.',
+    url: `${SITE.url}/knowledge-base/`,
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    publisher: { '@id': `${SITE.url}/#organization` },
+    inLanguage: 'en-GB',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Knowledge base topics',
+    numberOfItems: KB_TOPICS.length + 1,
+    itemListElement: [
+      ...KB_TOPICS.map((t, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${SITE.url}/knowledge-base/${t.slug}/`,
+        name: t.title,
+      })),
+      {
+        '@type': 'ListItem',
+        position: KB_TOPICS.length + 1,
+        url: `${SITE.url}/knowledge-base/glossary/`,
+        name: 'Glossary',
+      },
+    ],
+  },
+];
+---
+<BaseLayout
+  title="Knowledge Base | Web Design & SEO Explained | WebyGrowth"
+  description="Plain-English answers on web design, ecommerce, SEO, local search and website platforms for UK small businesses. No jargon, no sales pitch."
+  crumbs={[{ name: 'Knowledge base', path: '/knowledge-base/' }]}
+  schema={schema}
+>
+  <section class="khero dark noise">
+    <div class="grid-bg"></div>
+    <div class="glow" style="width:640px;height:640px;background:#2563eb;left:50%;top:-340px;transform:translateX(-50%);opacity:.4"></div>
+    <div class="container khero__inner">
+      <p class="eyebrow rise">Knowledge base</p>
+      <h1 class="display-xl rise" style="--d:.05s">Everything explained,<br /><span class="grad-text">without the jargon.</span></h1>
+      <p class="lead rise" style="--d:.1s">
+        Straight answers on web design, ecommerce, SEO and local search for UK small businesses.
+        Written to be useful whether you are briefing an agency, checking a quote or doing it yourself.
+      </p>
+      <div class="khero__stats rise" style="--d:.14s">
+        <span><strong>{KB_TOPICS.length}</strong> topics</span>
+        <span><strong>{KB_TOPICS.reduce((n, t) => n + t.questions.length, 0)}</strong> questions answered</span>
+        <span><strong>{GLOSSARY.length}</strong> terms defined</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ktopics">
+    <div class="container">
+      <div class="sec-head split">
+        <div>
+          <p class="eyebrow reveal">Start here</p>
+          <h2 class="display-lg reveal" style="--d:.05s">Pick a topic</h2>
+        </div>
+        <p class="lead reveal" style="--d:.1s">Each topic answers the questions people actually ask, then points to the deeper guides.</p>
+      </div>
+      <div class="ktopics__grid">
+        {KB_TOPICS.map((t, i) => (
+          <a class="card ktopic reveal" href={`/knowledge-base/${t.slug}/`} style={`--d:${(i % 3) * 0.06}s`}>
+            <span class="icon-badge"><Icon name={topicIcon[t.slug] ?? 'layers'} /></span>
+            <h3>{t.title}</h3>
+            <p class="muted">{t.intro}</p>
+            <span class="ktopic__meta">{t.questions.length} questions answered <Icon name="arrow" size={15} /></span>
+          </a>
+        ))}
+        <a class="card ktopic ktopic--glossary reveal" href="/knowledge-base/glossary/">
+          <span class="icon-badge"><Icon name="quote" /></span>
+          <h3>Glossary</h3>
+          <p class="muted">{GLOSSARY.length} web design and SEO terms defined in plain English, so you can read any quote or report without guessing.</p>
+          <span class="ktopic__meta">Browse the glossary <Icon name="arrow" size={15} /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark kask noise">
+    <div class="glow" style="width:520px;height:520px;background:#7c3aed;right:-180px;bottom:-140px;opacity:.25"></div>
+    <div class="container kask__grid">
+      <div>
+        <p class="eyebrow reveal">Still stuck?</p>
+        <h2 class="display-lg reveal" style="--d:.05s">Ask a real person <span class="grad-text">instead</span></h2>
+        <p class="lead reveal" style="--d:.1s">
+          If your question is not answered here, send it over. You will get a straight answer,
+          usually within one working day, whether or not you ever become a client.
+        </p>
+      </div>
+      <div class="kask__links">
+        <a class="kask__link reveal" href="/faq/"><Icon name="quote" size={20} /><span><strong>Full FAQ</strong><small>Every question we are asked, in one place</small></span></a>
+        <a class="kask__link reveal" style="--d:.05s" href="/free-website-audit/"><Icon name="search" size={20} /><span><strong>Free website audit</strong><small>We review your site and tell you what to fix first</small></span></a>
+        <a class="kask__link reveal" style="--d:.1s" href="/contact/"><Icon name="mail" size={20} /><span><strong>Ask us directly</strong><small>No obligation, no sales pressure</small></span></a>
+      </div>
+    </div>
+  </section>
+
+  {latest.length > 0 && (
+    <section class="section kguides">
+      <div class="container">
+        <div class="sec-head split">
+          <div>
+            <p class="eyebrow reveal">Go deeper</p>
+            <h2 class="display-md reveal">Latest guides</h2>
+          </div>
+          <a class="btn btn-ghost reveal" href="/blog/">All insights <Icon name="arrow" size={15} /></a>
+        </div>
+        <div class="kguides__grid">
+          {latest.map((p, i) => <BlogCard post={p} class="reveal" style={`--d:${i * 0.06}s`} />)}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .khero { position: relative; overflow: hidden; padding-top: clamp(140px, 17vw, 200px); padding-bottom: clamp(60px, 8vw, 100px); }
+  .khero__inner { position: relative; display: grid; gap: 24px; justify-items: start; }
+  .khero__stats { display: flex; flex-wrap: wrap; gap: 12px 32px; color: #b9bed0; font-size: .95rem; }
+  .khero__stats strong { font-family: var(--font-display); font-size: 1.5rem; color: #fff; margin-right: 6px; letter-spacing: -.03em; }
+
+  .ktopics { background: var(--paper); }
+  .ktopics__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .ktopic { display: grid; gap: 12px; align-content: start; }
+  .ktopic h3 { font-size: 1.4rem; margin-top: 10px; }
+  .ktopic p { font-size: .96rem; }
+  .ktopic__meta { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; color: var(--blue); font-size: .92rem; margin-top: 4px; }
+  .ktopic:hover .ktopic__meta :global(svg) { transform: translateX(4px); }
+  .ktopic__meta :global(svg) { transition: transform .3s; }
+  .ktopic--glossary { background: linear-gradient(160deg, #fff 45%, #eef3ff); }
+  @media (max-width: 900px) { .ktopics__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .ktopics__grid { grid-template-columns: 1fr; } }
+
+  .kask { overflow: hidden; }
+  .kask__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; position: relative; }
+  .kask__links { display: grid; gap: 12px; }
+  .kask__link { display: flex; gap: 16px; align-items: center; padding: 20px 22px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid var(--line-dark); transition: transform .4s var(--ease), border-color .3s, opacity 1s var(--ease); }
+  .kask__link.in:hover { transform: translateX(5px); border-color: rgba(124,196,255,.35); }
+  .kask__link :global(svg) { color: var(--sky); flex-shrink: 0; }
+  .kask__link strong { display: block; font-size: 1.02rem; }
+  .kask__link small { color: var(--muted-dark); font-size: .88rem; }
+  @media (max-width: 900px) { .kask__grid { grid-template-columns: 1fr; } }
+
+  .kguides { background: #fff; }
+  .kguides__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 1000px) { .kguides__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 680px) { .kguides__grid { grid-template-columns: 1fr; } }
+</style>

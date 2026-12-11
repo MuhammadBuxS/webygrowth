@@ -644,5 +644,213 @@ export const LOCATIONS: LocationPage[] = [
         "a": "WebyGrowth gives a fixed quote after a free, no-obligation consultation rather than a published price list. A window cleaner's site and a restaurant with online booking need different work, so the quote reflects your pages and features. It includes SEO foundations, mobile-first design, forms, analytics, training and post-launch support, and you see the full figure before starting."
       }
     ]
+  },
+  {
+    "slug": "web-design-edinburgh",
+    "city": "Edinburgh",
+    "region": "Scotland",
+    "metaTitle": "Web Design Edinburgh | Websites for Local Businesses",
+    "metaDescription": "WebyGrowth works with Edinburgh businesses on fast WordPress, WooCommerce and Shopify websites built for local search. Free consultation and a fixed quote.",
+    "h1": "Web design for Edinburgh businesses",
+    "h1Accent": "built for festival season and beyond",
+    "intro": "WebyGrowth works with businesses across Edinburgh to build quick, mobile-first websites with SEO structure included from the start. From Leith restaurants to Morningside dental practices and online brands, we handle strategy, design, build and post-launch support, with a free consultation and a fixed quote before any commitment.",
+    "quickAnswer": "WebyGrowth is a UK web design and SEO agency that works with businesses across Edinburgh and the Lothians. We build WordPress, WooCommerce and Shopify sites, usually in 2-4 weeks, with SEO foundations, mobile-first layouts and enquiry forms included. Consultations take place by phone, email and video call, and every quote is fixed after a free consultation.",
+    "localContext": [
+      "Edinburgh's economy leans heavily on visitors, and that shapes how local websites need to behave. Restaurants, bars, salons and guesthouses see demand rise sharply around the festivals and summer months, then settle again. A site that loads quickly, shows current opening hours and makes booking or enquiring obvious is far better placed to catch those peaks than a dated one.",
+      "Many Edinburgh searches are tied to a neighbourhood rather than the whole city. People look for a dentist in Morningside, a bar in Leith or a cleaner in Stockbridge, and Google reads each as its own local picture. Pages written for the areas you genuinely serve, with useful detail rather than swapped place names, give your business a clearer chance of appearing.",
+      "Customers here tend to research before they commit, comparing reviews, photos and prices across several tabs. Alongside tourism sit professional services, technology firms and tradespeople working on older, often listed, buildings. Each needs a site that explains what they do plainly, shows real work and makes the next step, whether a booking, a quote or a call, easy to take."
+    ],
+    "sectors": [
+      {
+        "name": "Restaurants",
+        "text": "Edinburgh restaurants and bars need quick menus, booking links, accurate opening hours and photography that holds up on a phone, especially when visitors search on the move.",
+        "href": "/restaurant-website-design/"
+      },
+      {
+        "name": "Beauty salons",
+        "text": "Salons need clear treatment lists, easy online booking requests and a polished look that matches the experience clients expect in the room.",
+        "href": "/beauty-salon-website-design/"
+      },
+      {
+        "name": "Builders",
+        "text": "Builders working on period and traditional properties need project galleries, clear service pages and a simple quote form that suits careful, well-researched enquiries.",
+        "href": "/builder-website-design/"
+      },
+      {
+        "name": "Dental practices",
+        "text": "Practices need clear treatment pages, straightforward appointment requests and a calm design that reassures new private patients before they get in touch.",
+        "href": "/dental-website-design/"
+      },
+      {
+        "name": "Ecommerce brands",
+        "text": "Edinburgh makers and online brands need fast product pages, a smooth checkout and sensible category structure on WooCommerce or Shopify.",
+        "href": "/ecommerce-website-design/"
+      },
+      {
+        "name": "Cleaning companies",
+        "text": "Domestic, commercial and holiday-let cleaners need separate service pages, clear coverage areas and simple quote or booking forms.",
+        "href": "/cleaning-website-design/"
+      }
+    ],
+    "areas": [
+      "Leith",
+      "Stockbridge",
+      "Morningside",
+      "Newington",
+      "Marchmont",
+      "New Town",
+      "Old Town",
+      "Portobello",
+      "Corstorphine",
+      "Murrayfield",
+      "Bruntsfield",
+      "Gorgie",
+      "Musselburgh",
+      "Dalkeith"
+    ],
+    "whyPoints": [
+      {
+        "title": "Neighbourhood-aware SEO",
+        "text": "We plan service and area pages around how people in Edinburgh really search, from Leith to Morningside, so each page has its own purpose."
+      },
+      {
+        "title": "Ready for seasonal peaks",
+        "text": "Fast, mobile-first builds with clear booking and enquiry routes help your site cope when festival and summer demand arrives."
+      },
+      {
+        "title": "Design that supports careful buyers",
+        "text": "Clear layouts, real photography and visible proof points suit customers who compare several businesses before choosing one."
+      },
+      {
+        "title": "Fixed quote, ongoing support",
+        "text": "After a free consultation you get a fixed quote covering SEO foundations, forms, analytics, training and post-launch support."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can you build my Edinburgh website without us meeting?",
+        "a": "Yes. WebyGrowth works with Edinburgh businesses entirely by phone, email and video call, so there is no need to travel or find a meeting room. We agree the brief, share designs for feedback and walk you through the finished site on screen. Most owners find it easier to fit around service, shifts and busy periods than a series of in-person meetings."
+      },
+      {
+        "q": "How long will my Edinburgh business website take?",
+        "a": "Most small business websites take 2-4 weeks from the agreed brief to launch, and Shopify stores usually take 3-5 weeks. The main factors are how quickly you supply photos, text and feedback, and how many pages you need. If you want the site live before a busy season, tell us at the start and we will plan the timeline around it."
+      },
+      {
+        "q": "How does local SEO work for an Edinburgh business?",
+        "a": "Local SEO means building clear service and area pages, keeping your Google Business Profile accurate and making sure your details are consistent online. In Edinburgh, searches often include a neighbourhood such as Leith or Stockbridge, so area-focused pages help where you genuinely work. Meaningful ranking movement typically takes 3-6 months, and no one can honestly guarantee a specific position."
+      },
+      {
+        "q": "What does a website cost for an Edinburgh business?",
+        "a": "WebyGrowth does not publish a price list. After a free, no-obligation consultation you receive a fixed quote, so you know the full cost before work begins. The figure depends on page count, whether you need online sales, bookings or quote forms, and how much content must be written. Edinburgh businesses are quoted exactly as they would be anywhere else in the UK."
+      },
+      {
+        "q": "Do you cover Edinburgh's surrounding towns as well?",
+        "a": "Yes. WebyGrowth works with businesses across Edinburgh and the surrounding area, including Musselburgh, Dalkeith and the wider Lothians. If you serve several towns, we can build a separate, useful page for each place you really cover rather than one thin list. We agree the areas with you in the consultation, based on where you take work."
+      }
+    ]
+  },
+  {
+    "slug": "web-design-glasgow",
+    "city": "Glasgow",
+    "region": "Scotland",
+    "metaTitle": "Web Design Glasgow | Websites for Local Businesses",
+    "metaDescription": "WebyGrowth works with Glasgow trades, retailers and online brands on fast WordPress, WooCommerce and Shopify sites built for local search. Fixed quotes.",
+    "h1": "Web design for Glasgow businesses",
+    "h1Accent": "built to win work across the city",
+    "intro": "WebyGrowth works with businesses across Glasgow and the surrounding area to build fast, mobile-first websites with SEO structure built in from day one. We build on WordPress, WooCommerce and Shopify for roofers, builders, plumbers, restaurants and online brands, with a free consultation and a fixed quote before you commit to anything.",
+    "quickAnswer": "WebyGrowth is a UK web design and SEO agency that works with businesses across Glasgow and the west of Scotland. We build WordPress, WooCommerce and Shopify websites, typically in 2-4 weeks, with SEO foundations, mobile-first design and enquiry forms included. Consultations happen by phone, email and video call, and quotes are fixed after a free consultation.",
+    "localContext": [
+      "Glasgow is Scotland's largest commercial centre, and its trades and home-improvement market spreads across a wide urban area. Roofers, builders, plumbers and cleaners often take work in many districts, not just one postcode. A website for them needs to make that coverage clear, with service pages that explain what is offered and where, rather than a single page trying to do everything.",
+      "Search behaviour here is often district-based. People look for a plumber in the West End, a roofer in the Southside or a builder in Giffnock, and Google treats each as its own local market. Genuinely useful pages for the areas you serve, written with real detail, tend to work better than a long list of place names pasted into a footer.",
+      "Glasgow also has a strong independent retail and hospitality scene, along with growing online brands. Customers compare options quickly, usually on a phone, so speed and clarity matter. Scotland has its own planning and building standards systems, which trades businesses may want to reflect in their service descriptions, and we can build those explanations into the right pages."
+    ],
+    "sectors": [
+      {
+        "name": "Roofing",
+        "text": "Roofers need district-level service pages, clear repair and emergency information and quote forms that work on a phone, so homeowners can enquire quickly.",
+        "href": "/roofing-website-design/"
+      },
+      {
+        "name": "Builders",
+        "text": "Builders need project galleries, pages for extensions and refurbishments, and a simple way for homeowners across several districts to request a quote.",
+        "href": "/builder-website-design/"
+      },
+      {
+        "name": "Plumbing",
+        "text": "Plumbers need clear service pages, visible contact options and coverage information that shows which parts of the city and surrounding area they reach.",
+        "href": "/plumber-website-design/"
+      },
+      {
+        "name": "Cleaning companies",
+        "text": "Domestic and commercial cleaners need separate pages for each service, clear coverage areas and quick quote or booking forms.",
+        "href": "/cleaning-website-design/"
+      },
+      {
+        "name": "Restaurants",
+        "text": "Restaurants and bars need fast menus, booking links, accurate opening hours and strong photography that holds up on mobile.",
+        "href": "/restaurant-website-design/"
+      },
+      {
+        "name": "Ecommerce brands",
+        "text": "Glasgow online brands need quick product pages, a clean checkout and SEO-ready category structure on WooCommerce or Shopify.",
+        "href": "/ecommerce-website-design/"
+      }
+    ],
+    "areas": [
+      "West End",
+      "Southside",
+      "Merchant City",
+      "Finnieston",
+      "Partick",
+      "Shawlands",
+      "Pollokshields",
+      "Dennistoun",
+      "Giffnock",
+      "Bearsden",
+      "Paisley",
+      "Clydebank",
+      "East Kilbride",
+      "Hamilton"
+    ],
+    "whyPoints": [
+      {
+        "title": "Built for multi-district coverage",
+        "text": "We structure service and area pages so businesses working across many parts of Glasgow can show exactly where they operate."
+      },
+      {
+        "title": "Clear, quote-ready layouts",
+        "text": "Straightforward pages and phone-friendly forms make it easy for homeowners and customers to get in touch without hunting for details."
+      },
+      {
+        "title": "Fast on mobile",
+        "text": "Every build is mobile-first and speed-optimised against Google's Core Web Vitals thresholds, which matters for people searching on the move."
+      },
+      {
+        "title": "Fixed quote, no obligation",
+        "text": "After a free consultation you receive a fixed quote, with SEO foundations, forms, analytics, training and post-launch support all included."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Do I have to meet you to get a website for my Glasgow business?",
+        "a": "No. WebyGrowth works with Glasgow businesses by phone, email and video call, so you can run the project around site visits, shifts and customers. We agree the scope, share designs for feedback and talk you through the finished website on screen. There is no travel and no need to block out a day for meetings."
+      },
+      {
+        "q": "How long does a Glasgow business website usually take?",
+        "a": "A typical small business website takes 2-4 weeks from the agreed brief to launch, while Shopify stores usually take 3-5 weeks. Timing depends mostly on how quickly photos, text and feedback arrive and how many service or district pages you need. Your fixed quote includes a realistic timeline, so you know what to expect before work begins."
+      },
+      {
+        "q": "What does local SEO involve for a Glasgow trades business?",
+        "a": "It means clear pages for each service, pages for the districts you genuinely cover and a well-kept Google Business Profile with consistent details. Because Glasgow customers often search by district, such as the West End or Southside, area pages can help. Meaningful ranking movement typically takes 3-6 months, and nobody can honestly promise a particular position."
+      },
+      {
+        "q": "How much will a website cost for my Glasgow company?",
+        "a": "WebyGrowth gives a fixed quote after a free, no-obligation consultation rather than publishing a price list. The cost depends on the number of pages, whether you need a store, bookings or quote forms and how much content needs writing. You see the full figure before work starts, and there are no surprise extras added along the way."
+      },
+      {
+        "q": "Can you cover towns around Glasgow as well as the city itself?",
+        "a": "Yes. WebyGrowth works with businesses across Glasgow and nearby towns such as Paisley, Clydebank, East Kilbride and Hamilton. If you take work in several of them, we can build a separate, useful page for each area you really serve instead of one thin list. We agree the coverage list with you during the free consultation, based on where you really take work."
+      }
+    ]
   }
 ];

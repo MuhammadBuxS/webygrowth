@@ -3,6 +3,7 @@ import { SITE, HOME_FAQS, PROCESS, TESTIMONIALS } from '../data/site';
 import { SERVICES, INDUSTRIES, PAGES } from '../data/pages';
 import { getPosts } from '../lib/posts';
 import { LOCATIONS } from '../data/locations';
+import { KB_TOPICS, GLOSSARY } from '../data/kb';
 
 const NL = String.fromCharCode(10);
 
@@ -78,6 +79,19 @@ ${SERVICES.map((s) => `- ${s.label}: ${s.short} (${SITE.url}/${s.slug}/)`).join(
 ## Industry websites (short)
 
 ${INDUSTRIES.map((s) => `- ${s.label}: ${s.short} (${SITE.url}/${s.slug}/)`).join(NL)}
+
+## Knowledge base
+
+${KB_TOPICS.map((t) => [
+    `### ${t.title}`,
+    `URL: ${SITE.url}/knowledge-base/${t.slug}/`,
+    t.quickAnswer,
+    t.questions.map((q) => `Q: ${q.q}${NL}A: ${q.a}`).join(NL + NL),
+  ].join(NL)).join(NL + NL)}
+
+## Glossary
+
+${GLOSSARY.map((g) => `${g.term}: ${g.definition}`).join(NL)}
 
 ## Common questions
 

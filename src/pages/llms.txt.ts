@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { SITE, HOME_FAQS, PROCESS } from '../data/site';
 import { SERVICES, INDUSTRIES } from '../data/pages';
 import { LOCATIONS } from '../data/locations';
+import { KB_TOPICS, GLOSSARY } from '../data/kb';
 import { getPosts } from '../lib/posts';
 
 // llms.txt — a plain-text summary of the site for AI assistants (https://llmstxt.org).
@@ -38,6 +39,11 @@ ${PROCESS.map((p, i) => `${i + 1}. ${p.title}: ${p.text}`).join('\n')}
 ## Guides
 
 ${posts.map((p) => `- [${p.data.title}](${SITE.url}/blog/${p.id}/): ${p.data.description}`).join(String.fromCharCode(10))}
+
+## Knowledge base
+
+${KB_TOPICS.map((t) => `- [${t.title}](${SITE.url}/knowledge-base/${t.slug}/): ${t.quickAnswer}`).join('\n')}
+- [Glossary](${SITE.url}/knowledge-base/glossary/): ${GLOSSARY.length} web design, SEO and ecommerce terms defined in plain English.
 
 ## Company
 

@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { KB_TOPICS, GLOSSARY, type KbTopic } from '../../data/kb';
+import { PAGES } from '../../data/pages';
+import { SITE, waLink } from '../../data/site';
+import { getPosts } from '../../lib/posts';
+
+export function getStaticPaths() {
+  return KB_TOPICS.map((topic) => ({ params: { topic: topic.slug }, props: { topic } }));
+}
+
+const { topic } = Astro.props as { topic: KbTopic };
+const url = `${SITE.url}/knowledge-base/${topic.slug}/`;
+const allPosts = await getPosts();
+const guides = allPosts
+  .filter((p) => topic.categories.includes(p.data.category))
+  .slice(0, 6);
+const services = topic.services
+  .map((href) => PAGES.find((p) => `/${p.slug}/` === href))
+  .filter(Boolean) as typeof PAGES;
+const terms = topic.terms
+  .map((t) => GLOSSARY.find((g) => g.term.toLowerCase() === t.toLowerCase()))
+  .filter(Boolean) as typeof GLOSSARY;
+const otherTopics = KB_TOPICS.filter((t) => t.slug !== topic.slug);
+const anchor = (q: string) => q.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: topic.title,
+    description: topic.quickAnswer,
+    url,
+    author: { '@id': `${SITE.url}/#organization` },
+    publisher: { '@id': `${SITE.url}/#organization` },
+    inLanguage: 'en-GB',
+    isPartOf: { '@id': `${SITE.url}/knowledge-base/#collection` },
+    about: topic.terms.map((t) => ({ '@type': 'Thing', name: t })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: topic.questions.map((q) => ({
+      '@type': 'Question',
+      name: q.q,
+      acceptedAnswer: { '@type': 'Answer', text: q.a },
+    })),
+  },
+];
+
+const crumbs = [
+  { name: 'Knowledge base', path: '/knowledge-base/' },
+  { name: topic.title, path: `/knowledge-base/${topic.slug}/` },
+];
+---
+<BaseLayout title={topic.metaTitle} description={topic.metaDescription} crumbs={crumbs} schema={schema}>
+  <section class="thero dark noise">
+    <div class="grid-bg"></div>
+    <div class="glow" style="width:600px;height:600px;background:#2563eb;left:50%;top:-330px;transform:translateX(-50%);opacity:.38"></div>
+    <div class="container thero__inner">
+      <nav class="crumbs rise" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><a href="/knowledge-base/">Knowledge base</a><span>/</span><span aria-current="page">{topic.title}</span>
+      </nav>
+      <p class="eyebrow rise" style="--d:.04s">Knowledge base</p>
+      <h1 class="display-lg rise" style="--d:.08s">{topic.h1} <span class="grad-text">{topic.h1Accent}</span></h1>
+      <p class="lead rise" style="--d:.12s">{topic.intro}</p>
+      <div class="quick rise" style="--d:.14s">
+        <p class="quick__k">In short</p>
+        <p>{topic.quickAnswer}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tbody">
+    <div class="container tbody__grid">
+      <aside class="tside">
+        <nav class="toc" aria-label="On this page">
+          <p class="toc__t">Questions answered</p>
+          <ol>
+            {topic.questions.map((q) => <li><a href={`#${anchor(q.q)}`}>{q.q}</a></li>)}
+          </ol>
+        </nav>
+        <div class="sidecta">
+          <p class="sidecta__t">Rather just ask?</p>
+          <p class="sidecta__p">Send your question over and get a straight answer, usually within one working day.</p>
+          <a class="btn btn-wa btn-sm" href={waLink(`Hi WebyGrowth, I have a question about ${topic.title.toLowerCase()}.`)} target="_blank" rel="noopener"><Icon name="whatsapp" size={17} /> WhatsApp us</a>
+          <a class="sidecta__link" href="/contact/">Or send an enquiry <Icon name="arrow" size={14} /></a>
+        </div>
+      </aside>
+
+      <div class="tmain">
+        {topic.questions.map((q) => (
+          <article class="qa" id={anchor(q.q)}>
+            <h2>{q.q}</h2>
+            <p>{q.a}</p>
+          </article>
+        ))}
+
+        {terms.length > 0 && (
+          <section class="tterms">
+            <h2>Terms used on this page</h2>
+            <dl>
+              {terms.map((t) => (
+                <div>
+                  <dt><a href={`/knowledge-base/glossary/#${t.slug}`}>{t.term}</a></dt>
+                  <dd>{t.definition}</dd>
+                </div>
+              ))}
+            </dl>
+            <a class="tterms__all" href="/knowledge-base/glossary/">See the full glossary <Icon name="arrow" size={15} /></a>
+          </section>
+        )}
+
+        {services.length > 0 && (
+          <section class="tserv">
+            <h2>How WebyGrowth helps with this</h2>
+            <div class="tserv__grid">
+              {services.map((s) => (
+                <a class="tserv__card" href={`/${s.slug}/`}>
+                  <span class="icon-badge"><Icon name={s.icon} /></span>
+                  <span><strong>{s.label}</strong><small>{s.short}</small></span>
+                  <Icon name="arrow-up-right" size={18} />
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {guides.length > 0 && (
+    <section class="section tguides">
+      <div class="container">
+        <div class="sec-head split">
+          <div>
+            <p class="eyebrow reveal">Go deeper</p>
+            <h2 class="display-md reveal">Guides on {topic.title.toLowerCase()}</h2>
+          </div>
+          <a class="btn btn-ghost reveal" href="/blog/">All insights <Icon name="arrow" size={15} /></a>
+        </div>
+        <div class="tguides__grid">
+          {guides.map((p, i) => <BlogCard post={p} class="reveal" style={`--d:${(i % 3) * 0.06}s`} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section tother">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow reveal">Keep reading</p>
+        <h2 class="display-md reveal">Other knowledge base topics</h2>
+      </div>
+      <div class="tother__grid">
+        {otherTopics.map((t, i) => (
+          <a class="card tother__card reveal" href={`/knowledge-base/${t.slug}/`} style={`--d:${(i % 4) * 0.05}s`}>
+            <h3>{t.title}</h3>
+            <p class="muted">{t.questions.length} questions answered</p>
+          </a>
+        ))}
+        <a class="card tother__card reveal" href="/knowledge-base/glossary/">
+          <h3>Glossary</h3>
+          <p class="muted">{GLOSSARY.length} terms defined</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thero { position: relative; overflow: hidden; padding-top: clamp(130px, 15vw, 180px); padding-bottom: clamp(50px, 7vw, 90px); }
+  .thero__inner { position: relative; display: grid; gap: 20px; max-width: 880px; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: .85rem; color: #8a8fa3; }
+  .crumbs a:hover { color: #fff; }
+  .crumbs [aria-current] { color: #d7dbea; }
+  .quick { max-width: 64ch; padding: 18px 22px; border-radius: 16px; background: rgba(124,196,255,.08); border: 1px solid rgba(124,196,255,.22); border-left: 3px solid var(--sky); color: #dfe3ee; font-size: 1rem; line-height: 1.65; }
+  .quick__k { font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sky); margin-bottom: 6px; }
+
+  .tbody { background: #fff; }
+  .tbody__grid { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .tside { position: sticky; top: 120px; display: grid; gap: 22px; }
+  .toc { border-left: 2px solid var(--line); padding-left: 18px; }
+  .toc__t { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 12px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+  .toc a { font-size: .9rem; color: var(--muted); line-height: 1.4; display: block; transition: color .2s; }
+  .toc a:hover { color: var(--blue); }
+  .sidecta { padding: 22px; border-radius: 18px; background: linear-gradient(160deg, #0c0e16, #16203a); color: #fff; display: grid; gap: 10px; justify-items: start; }
+  .sidecta__t { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; }
+  .sidecta__p { font-size: .9rem; color: #a8adbf; }
+  .sidecta__link { display: inline-flex; gap: 6px; align-items: center; font-size: .88rem; color: var(--sky); }
+
+  .tmain { max-width: 74ch; }
+  .qa { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--line); scroll-margin-top: 110px; }
+  .qa h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); letter-spacing: -.03em; margin-bottom: 12px; }
+  .qa p { font-size: 1.06rem; line-height: 1.75; color: #22242e; }
+
+  .tterms { margin-top: 44px; padding: clamp(24px, 3vw, 34px); border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); }
+  .tterms h2 { font-size: 1.5rem; margin-bottom: 18px; }
+  .tterms dl { display: grid; gap: 18px; margin: 0; }
+  .tterms dt { font-weight: 650; margin-bottom: 4px; }
+  .tterms dt a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+  .tterms dd { margin: 0; color: var(--muted); font-size: .97rem; line-height: 1.6; }
+  .tterms__all { display: inline-flex; gap: 8px; align-items: center; margin-top: 20px; font-weight: 600; color: var(--blue); }
+
+  .tserv { margin-top: 44px; }
+  .tserv h2 { font-size: 1.5rem; margin-bottom: 18px; }
+  .tserv__grid { display: grid; gap: 10px; }
+  .tserv__card { display: flex; gap: 16px; align-items: center; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); transition: border-color .3s, transform .4s var(--ease); }
+  .tserv__card:hover { border-color: var(--blue); transform: translateX(4px); }
+  .tserv__card strong { display: block; font-size: 1rem; }
+  .tserv__card small { color: var(--muted); font-size: .88rem; }
+  .tserv__card > :global(svg:last-child) { margin-left: auto; color: var(--blue); flex-shrink: 0; }
+  .tserv__card span:nth-child(2) { flex: 1; }
+
+  @media (max-width: 980px) {
+    .tbody__grid { grid-template-columns: 1fr; }
+    .tside { position: static; order: 2; }
+    .toc { display: none; }
+  }
+
+  .tguides { background: var(--paper); }
+  .tguides__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 1000px) { .tguides__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 680px) { .tguides__grid { grid-template-columns: 1fr; } }
+
+  .tother { background: #fff; }
+  .tother__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .tother__card h3 { font-size: 1.15rem; margin-bottom: 6px; }
+  .tother__card p { font-size: .88rem; }
+  @media (max-width: 1000px) { .tother__grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 600px) { .tother__grid { grid-template-columns: 1fr 1fr; } }
+</style>
