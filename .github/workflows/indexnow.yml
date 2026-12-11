@@ -1,0 +1,50 @@
+# Tells Bing, Yandex, Seznam and Naver about new or changed pages.
+#
+# Runs automatically after every push that changes the site, waits for Cloudflare Pages to
+# finish building, then submits the live sitemap's URLs. Nothing to run on your own machine.
+#
+# The IndexNow key is public by design (it is published at the domain root), so no secret
+# is needed: the workflow reads .indexnow-key from the repository.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'astro.config.mjs'
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'Specific paths to submit, space separated (blank = whole sitemap)'
+        required: false
+        default: ''
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Wait for the Cloudflare Pages build to go live
+        run: |
+          # The sitemap carries a build timestamp, so watch for it to move.
+          before="$(curl -s https://webygrowth.com/sitemap-0.xml | grep -o '<lastmod>[^<]*' | head -1)"
+          echo "lastmod before: $before"
+          for i in $(seq 1 30); do
+            sleep 20
+            now="$(curl -s https://webygrowth.com/sitemap-0.xml | grep -o '<lastmod>[^<]*' | head -1)"
+            if [ "$now" != "$before" ]; then
+              echo "deploy is live (lastmod now: $now)"
+              exit 0
+            fi
+          done
+          echo "::warning::Sitemap timestamp did not change within 10 minutes — submitting anyway."
+
+      - name: Submit URLs to IndexNow
+        run: node scripts/indexnow.mjs ${{ github.event.inputs.urls }}

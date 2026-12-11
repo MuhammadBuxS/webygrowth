@@ -22,6 +22,12 @@ jobs:
   rebuild:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Trigger Cloudflare Pages build
         env:
           HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
@@ -59,3 +65,9 @@ jobs:
           fi
 
           echo "Build triggered. Any post dated today will be live in a few minutes."
+
+      - name: Wait for the build, then tell search engines
+        run: |
+          # Give Cloudflare time to build and publish before submitting URLs.
+          sleep 180
+          node scripts/indexnow.mjs || echo "::warning::IndexNow submission failed; it will retry on the next run."
