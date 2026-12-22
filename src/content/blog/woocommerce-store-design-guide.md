@@ -1,8 +1,10 @@
 ---
-title: "WooCommerce Store Design: A Practical Guide for UK Retailers"
+title: "How to Plan a WooCommerce Store: A Guide for UK Retailers"
+metaTitle: "How to Plan a WooCommerce Store: UK Guide"
 description: "How to plan a WooCommerce store that sells: hosting, product pages, checkout, UK VAT and shipping, plugins and SEO — plus when Shopify fits better."
-keyword: "woocommerce store design"
+keyword: "how to plan a woocommerce store"
 pubDate: 2026-10-17
+updatedDate: 2026-12-22
 category: "Ecommerce"
 tags: ["WooCommerce", "WordPress", "Ecommerce"]
 relatedService: "woocommerce-store-design"

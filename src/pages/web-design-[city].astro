@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import Process from '../components/Process.astro';
-import Testimonials from '../components/Testimonials.astro';
+import ClientBase from '../components/ClientBase.astro';
 import Faq from '../components/Faq.astro';
 import BlogCard from '../components/BlogCard.astro';
 import { LOCATIONS, type LocationPage } from '../data/locations';
@@ -159,7 +159,7 @@ const crumbs = [
   </section>
 
   <Process />
-  <Testimonials />
+  <ClientBase />
   <Faq faqs={loc.faqs} title={`Web design in ${loc.city}: your questions`} />
 
   {guides.length > 0 && (

@@ -25,7 +25,7 @@ export type NavItem = { label: string; href: string; desc?: string };
 
 export const NAV_SERVICES: NavItem[] = [
   { label: 'WordPress Websites', href: '/wordpress-website-design/', desc: 'Custom, fast, lead-focused builds' },
-  { label: 'WooCommerce Stores', href: '/woocommerce-store-design/', desc: 'Flexible stores you fully own' },
+  { label: 'WooCommerce Websites', href: '/woocommerce-store-design/', desc: 'Flexible stores you fully own' },
   { label: 'Shopify Stores', href: '/shopify-store-design/', desc: 'Premium, mobile-first shopping' },
   { label: 'Store Migrations', href: '/store-migrations/', desc: 'Switch platforms without losing SEO' },
   { label: 'Ecommerce Websites', href: '/ecommerce-website-design/', desc: 'Not sure which platform? Start here' },
@@ -37,8 +37,10 @@ export const NAV_SERVICES: NavItem[] = [
 
 export const NAV_INDUSTRIES: NavItem[] = [
   { label: 'Roofing Websites', href: '/roofing-website-design/' },
+  { label: 'SEO for Roofers', href: '/seo-for-roofers/' },
   { label: 'Cleaning Websites', href: '/cleaning-website-design/' },
   { label: 'Dental Websites', href: '/dental-website-design/' },
+  { label: 'Dental SEO', href: '/dental-seo/' },
   { label: 'Restaurant Websites', href: '/restaurant-website-design/' },
   { label: 'Carpet Cleaning', href: '/carpet-cleaning-website-design/' },
   { label: 'Window Cleaning', href: '/window-cleaning-website-design/' },
@@ -55,27 +57,6 @@ export const NAV_LOCATIONS: NavItem[] = [
   { label: 'Leeds', href: '/web-design-leeds/' },
   { label: 'Bristol', href: '/web-design-bristol/' },
   { label: 'Kent', href: '/web-design-kent/' },
-];
-
-export const TESTIMONIALS = [
-  {
-    quote:
-      'WebyGrowth gave our business a much more professional online presence and made it easier for customers to contact us.',
-    name: 'Local Service Business Owner',
-    role: 'Service business',
-  },
-  {
-    quote:
-      'The new website structure feels clear, fast, and focused on enquiries. It is exactly what our business needed.',
-    name: 'Tradesman Website Client',
-    role: 'Trades',
-  },
-  {
-    quote:
-      'Our store now looks more premium and works much better on mobile. The shopping experience is much cleaner.',
-    name: 'Ecommerce Brand Owner',
-    role: 'Ecommerce',
-  },
 ];
 
 export const PROCESS = [

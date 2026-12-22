@@ -22,7 +22,7 @@ has only ever seen it describe itself. Your own site makes you *quotable*; other
 |---|---|---|
 | Answer-first writing | Every page opens with a complete 25–45 word answer | Assistants quote self-contained passages; buried answers get skipped |
 | Question-shaped headings | H2s phrased as real searches | Matches how questions are asked, making extraction reliable |
-| `llms.txt` | `/llms.txt` | Short machine-readable summary of the business |
+| `llms.txt` | `/llms.txt` | Short summary of the business. Google says Search does not use these files, so treat it as optional |
 | `llms-full.txt` | `/llms-full.txt` — 118KB | Full knowledge base: services, industries, areas, all FAQs, every glossary term |
 | Knowledge base | `/knowledge-base/` — 5 topics, 40 questions | Reference content written to be cited rather than to sell |
 | Glossary | `/knowledge-base/glossary/` — 54 terms | `DefinedTermSet` schema; definition pages are heavily used by AI answers |

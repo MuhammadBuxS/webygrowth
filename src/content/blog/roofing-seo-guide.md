@@ -1,11 +1,12 @@
 ---
-title: "Roofing SEO: How Roofers Get Found on Google"
-description: "A practical guide to roofing SEO in the UK: map pack vs organic, keywords, service and area pages, Google Business Profile, reviews and realistic timelines."
-keyword: "roofing seo"
+title: "Roofing SEO Guide: What You Can Do Yourself"
+description: "A DIY roofing SEO guide for UK firms: map pack vs organic, keywords, service and area pages, Google Business Profile, reviews and realistic timelines."
+keyword: "roofing seo guide"
 pubDate: 2026-12-11
+updatedDate: 2026-12-22
 category: "SEO"
 tags: ["Roofing", "Local SEO", "Trades"]
-relatedService: "local-seo-services"
+relatedService: "seo-for-roofers"
 featured: false
 faqs:
   - q: "How long does roofing SEO take to work?"
@@ -20,7 +21,7 @@ faqs:
 
 Roofing SEO is the work of making your firm appear when homeowners search Google for a roofer in your area. It rests on four things: a well-organised website with a page for each service and area, a properly maintained Google Business Profile, genuine reviews and photos, and local links from trusted sources. For most UK roofers, results build over three to six months rather than days.
 
-This guide explains how roofing searches work, which keywords matter, how to structure pages without creating thin duplicates, and what to measure. It is aimed at roofing business owners rather than SEO specialists, so we keep it practical.
+This guide explains how roofing searches work, which keywords matter, how to structure pages without creating thin duplicates, and what to measure. It is aimed at roofing business owners rather than SEO specialists, so we keep it practical. If you would rather hand the work over, see our [SEO for roofers](/seo-for-roofers/) service.
 
 ## How do roofing searches actually work on Google?
 

@@ -44,7 +44,8 @@ two pages competing for one query is worse than one page doing it properly.
 
 | Page | Owns |
 |---|---|
-| `/roofing-website-design/` | roofing website design, roofing web design, web design for roofing industry |
+| `/roofing-website-design/` | roofing website design, roofing web design, web design for roofers |
+| `/seo-for-roofers/` | seo for roofers, roofing seo |
 | `/cleaning-website-design/` | cleaning company website design |
 | `/carpet-cleaning-website-design/` | carpet cleaning website design |
 | `/window-cleaning-website-design/` | window cleaning website design, exterior cleaning websites |
@@ -52,10 +53,11 @@ two pages competing for one query is worse than one page doing it properly.
 | `/electrician-website-design/` | electrician website design |
 | `/builder-website-design/` | builder website design |
 | `/beauty-salon-website-design/` | beauty salon website design |
-| `/dental-website-design/` | dental website design uk |
+| `/dental-website-design/` | dental website design uk, dental web design |
+| `/dental-seo/` | dental seo, seo for dentists |
 | `/restaurant-website-design/` | restaurant website design uk |
 | `/wordpress-website-design/` | wordpress website design uk, wordpress web design uk |
-| `/woocommerce-store-design/` | woocommerce website design, woocommerce store design |
+| `/woocommerce-store-design/` | woocommerce website design, woocommerce website development, woocommerce development |
 | `/shopify-store-design/` | shopify store design uk |
 | `/ecommerce-website-design/` | ecommerce website design uk |
 | `/store-migrations/` | ecommerce store migration |
@@ -66,7 +68,10 @@ two pages competing for one query is worse than one page doing it properly.
 | `/web-design-{city}/` | web design {city} |
 
 Each guide's primary keyword is in its `keyword` frontmatter field. `node check-content.mjs`
-fails if two posts ever claim the same one.
+reports any two posts that claim the same one, and any post that claims a service page's phrase.
+
+In-depth sections for the priority pages live in `src/data/niches.ts`. When you change a page,
+update its date in `src/lib/last-modified.mjs`.
 
 ## Adding a guide
 

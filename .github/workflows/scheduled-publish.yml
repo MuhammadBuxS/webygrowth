@@ -70,4 +70,4 @@ jobs:
         run: |
           # Give Cloudflare time to build and publish before submitting URLs.
           sleep 180
-          node scripts/indexnow.mjs || echo "::warning::IndexNow submission failed; it will retry on the next run."
+          node scripts/indexnow.mjs --since 2 || echo "::warning::IndexNow submission failed; it will retry on the next run."

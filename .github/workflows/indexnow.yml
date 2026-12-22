@@ -1,7 +1,7 @@
 # Tells Bing, Yandex, Seznam and Naver about new or changed pages.
 #
 # Runs automatically after every push that changes the site, waits for Cloudflare Pages to
-# finish building, then submits the live sitemap's URLs. Nothing to run on your own machine.
+# finish building, then submits the URLs whose content changed recently. Nothing to run on your own machine.
 #
 # The IndexNow key is public by design (it is published at the domain root), so no secret
 # is needed: the workflow reads .indexnow-key from the repository.
@@ -33,18 +33,28 @@ jobs:
 
       - name: Wait for the Cloudflare Pages build to go live
         run: |
-          # The sitemap carries a build timestamp, so watch for it to move.
-          before="$(curl -s https://webygrowth.com/sitemap-0.xml | grep -o '<lastmod>[^<]*' | head -1)"
-          echo "lastmod before: $before"
+          # /build.txt holds the build time, so watch for it to move.
+          before="$(curl -s https://webygrowth.com/build.txt | head -1)"
+          echo "build before: $before"
           for i in $(seq 1 30); do
             sleep 20
-            now="$(curl -s https://webygrowth.com/sitemap-0.xml | grep -o '<lastmod>[^<]*' | head -1)"
+            now="$(curl -s https://webygrowth.com/build.txt | head -1)"
             if [ "$now" != "$before" ]; then
-              echo "deploy is live (lastmod now: $now)"
+              echo "deploy is live (build now: $now)"
               exit 0
             fi
           done
-          echo "::warning::Sitemap timestamp did not change within 10 minutes — submitting anyway."
+          echo "::warning::Build time did not change within 10 minutes, submitting anyway."
 
       - name: Submit URLs to IndexNow
-        run: node scripts/indexnow.mjs ${{ github.event.inputs.urls }}
+        env:
+          URLS: ${{ github.event.inputs.urls }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ -n "$URLS" ]; then
+            node scripts/indexnow.mjs $URLS
+          elif [ "$EVENT" = "workflow_dispatch" ]; then
+            node scripts/indexnow.mjs
+          else
+            node scripts/indexnow.mjs --since 14
+          fi

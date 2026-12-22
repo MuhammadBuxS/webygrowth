@@ -18,6 +18,8 @@ export type ServicePage = {
   benefits: Feature[];
   deliverables: string[];
   faqs: Faq[];
+  /** Slugs to show first under related services. */
+  related?: string[];
   mock: { brand: string; headline: string; cta: string; hue: number };
 };
 
@@ -67,19 +69,19 @@ export const PAGES: ServicePage[] = [
   {
     slug: 'woocommerce-store-design',
     kind: 'service',
-    label: 'WooCommerce Store Design',
+    label: 'WooCommerce Website Design & Development',
     icon: 'cart',
-    metaTitle: 'WooCommerce Store Design UK | WebyGrowth',
+    metaTitle: 'WooCommerce Website Design & Development UK | WebyGrowth',
     metaDescription:
-      'Flexible WooCommerce store design built for beautiful product presentation, smooth checkout and easy management. Grow online sales with WebyGrowth.',
-    eyebrow: 'WooCommerce Store Design',
-    h1: 'WooCommerce stores',
+      'WooCommerce website design and development for UK shops. Store design, payments, shipping, VAT and SEO in one fixed quote. Ask for a free consultation.',
+    eyebrow: 'For UK online shops',
+    h1: 'WooCommerce website design and development',
     h1Accent: 'built to sell.',
     intro:
       'Flexible WooCommerce stores built for striking product presentation, a smooth shopping journey, and effortless day-to-day management.',
     short: 'Flexible WooCommerce stores built for product presentation, smooth shopping, and easy management.',
     quickAnswer:
-      'WooCommerce store design means building an online shop on WordPress that you fully own, with no platform transaction fees. WebyGrowth designs the storefront, product and checkout experience, configures UK payments, shipping and VAT, and sets up product schema so your pages can rank.',
+      'WebyGrowth provides WooCommerce website design and development for UK businesses. We design the storefront, product pages and checkout, set up payments, shipping and VAT, and build the structure your products need to rank. You own the finished store and get a fixed written quote before work starts.',
     benefits: [
       { title: 'Own your platform', text: 'No platform lock-in or transaction fees — full control of your store and data.' },
       { title: 'Conversion-first checkout', text: 'Streamlined checkout flows that reduce abandonment and increase order value.' },
@@ -104,6 +106,7 @@ export const PAGES: ServicePage[] = [
       { q: 'Will my store work well on mobile?', a: 'Every store is designed mobile-first, since most shoppers browse and buy on their phones.' },
       { q: 'Can you add subscriptions or bookings?', a: 'Yes. WooCommerce supports subscriptions, bookings, memberships and more through trusted extensions.' },
     ],
+    related: ['store-migrations', 'ecommerce-website-design', 'shopify-store-design'],
     mock: { brand: 'Fern & Clay', headline: 'Handmade ceramics for slow living.', cta: 'Shop now', hue: 262 },
   },
   {
@@ -237,22 +240,22 @@ export const PAGES: ServicePage[] = [
     kind: 'industry',
     label: 'Roofing Website Design',
     icon: 'roof',
-    metaTitle: 'Roofing Website Design UK | Roofer Websites | WebyGrowth',
+    metaTitle: 'Roofing Website Design UK | Web Design for Roofers',
     metaDescription:
-      'Roofing website design that wins more quote requests. Fast, mobile-first websites for UK roofers with local SEO, galleries and click-to-call.',
+      'Web design for roofing companies across the UK. Service pages, project galleries and quick quote forms, live in 2 to 4 weeks. Get a fixed written quote.',
     eyebrow: 'Websites for Roofers',
-    h1: 'Roofing websites that',
-    h1Accent: 'bring in quotes.',
+    h1: 'Roofing website design that',
+    h1Accent: 'brings in quotes.',
     intro:
       'Show off your work, build instant trust and make it effortless for homeowners to request a quote — from any phone, in any postcode you cover.',
     short: 'Quote-focused websites for roofers that build trust and rank locally.',
     quickAnswer:
-      'A roofing website should make requesting a quote effortless and prove your work quickly. WebyGrowth builds roofer websites with sticky call buttons, short quote forms, before-and-after galleries, accreditation badges and local area pages, usually launching within 2-4 weeks.',
+      'WebyGrowth provides web design for roofing companies across the UK. We build roofing websites with a page for each service, short quote forms, before-and-after galleries, accreditation badges and genuine area pages. Most launch in 2 to 4 weeks, with a fixed written quote agreed first.',
     benefits: [
       { title: 'Quote requests first', text: 'Sticky call buttons and short quote forms on every page.' },
       { title: 'Project galleries', text: 'Before-and-after showcases that prove the quality of your work.' },
       { title: 'Trust badges', text: 'Accreditations, guarantees and reviews displayed prominently.' },
-      { title: 'Local area pages', text: 'Rank in every town and city you serve.' },
+      { title: 'Local area pages', text: 'Genuine pages for the towns you serve, built around real local jobs.' },
       { title: 'Emergency repairs', text: 'Urgent-call sections for storm damage and leaks.' },
       { title: 'Mobile-first', text: 'Built for homeowners searching on their phones.' },
     ],
@@ -263,6 +266,7 @@ export const PAGES: ServicePage[] = [
       { q: 'Do you show Google reviews?', a: 'We can display your reviews to build trust with new customers.' },
       { q: 'How quickly can my roofing site launch?', a: 'Most roofing websites launch in 2–4 weeks.' },
     ],
+    related: ['seo-for-roofers', 'local-seo-services', 'free-website-audit'],
     mock: { brand: 'Summit Roofing', headline: 'Roof repairs you can trust.', cta: 'Free roof survey', hue: 14 },
   },
   {
@@ -303,17 +307,17 @@ export const PAGES: ServicePage[] = [
     kind: 'industry',
     label: 'Dental Website Design',
     icon: 'tooth',
-    metaTitle: 'Dental Website Design UK | Dentist Websites | WebyGrowth',
+    metaTitle: 'Dental Website Design UK | Websites for Dentists',
     metaDescription:
-      'Dental website design that attracts new patients. Calm, trustworthy, fast websites for UK dental practices with online booking and treatment pages.',
+      'Dental website design for UK practices. Treatment pages, online booking and space for the details the GDC expects. Get a fixed written quote.',
     eyebrow: 'Websites for Dental Practices',
-    h1: 'Dental websites that',
-    h1Accent: 'fill your diary.',
+    h1: 'Dental website design that',
+    h1Accent: 'helps fill your diary.',
     intro:
       'Calm, reassuring and professional websites that help anxious patients choose you — and make booking an appointment effortless.',
     short: 'Calm, professional websites that attract new patients to dental practices.',
     quickAnswer:
-      'A dental website should reassure nervous patients and make booking simple. WebyGrowth builds practice websites with dedicated treatment pages, transparent fees and finance information, team profiles, online booking integration and accessible, fast, mobile-first design.',
+      'WebyGrowth provides dental website design for UK practices. We build websites with a page for each treatment, clear fees and finance information, team profiles, online booking and accessible, mobile-first design, with space for the information the General Dental Council expects practices to show.',
     benefits: [
       { title: 'Patient reassurance', text: 'Warm design, team profiles and clear information that ease nerves.' },
       { title: 'Treatment pages', text: 'Implants, Invisalign, whitening and more — each page built to rank.' },
@@ -329,6 +333,7 @@ export const PAGES: ServicePage[] = [
       { q: 'Is the site accessible?', a: 'We follow accessibility best practices for contrast, typography and navigation.' },
       { q: 'Can you help us rank for private treatments?', a: 'Yes. Dedicated, optimised treatment pages help attract high-value private patients.' },
     ],
+    related: ['dental-seo', 'local-seo-services', 'free-website-audit'],
     mock: { brand: 'Willow Dental', headline: 'Gentle dentistry for the whole family.', cta: 'Book appointment', hue: 172 },
   },
   {
@@ -672,6 +677,74 @@ export const PAGES: ServicePage[] = [
       { q: "How will we know whether local SEO is working?", a: "You receive plain-English reports covering Google Business Profile views and actions, calls, enquiries, rankings for agreed searches and the work completed that month, so you can see exactly what you are paying for. We focus on enquiries rather than vanity numbers. If something is not moving, WebyGrowth explains why and what we plan to change next." },
     ],
     mock: { brand: "Brightside Cleaning Services", headline: "Trusted local cleaners, rated by neighbours", cta: "Request a quote", hue: 150 },
+  },
+  {
+    slug: 'seo-for-roofers',
+    kind: 'service',
+    label: 'SEO for Roofers',
+    icon: 'roof',
+    metaTitle: 'SEO for Roofers UK | Roofing SEO Services | WebyGrowth',
+    metaDescription:
+      'SEO for roofers across the UK. Google Business Profile, service and area pages, reviews and monthly reports in plain English. Ask for a free audit.',
+    eyebrow: 'Roofing SEO services',
+    h1: 'SEO for roofers who want',
+    h1Accent: 'more quote requests.',
+    intro:
+      'Homeowners search for a roofer when they need one. We help your firm show up for the jobs and towns you want, then make it easy for them to call.',
+    short: 'SEO for roofing companies: Google Business Profile, service pages, reviews and local links.',
+    quickAnswer:
+      'SEO for roofers helps a roofing company appear on Google when local homeowners search for repairs, flat roofs or a new roof. WebyGrowth improves your Google Business Profile, service and area pages, reviews and local links, then reports on calls and enquiries. Movement usually takes 3 to 6 months.',
+    benefits: [
+      { title: 'Map results', text: 'A complete, accurate Google Business Profile that gives you a better chance in local results.' },
+      { title: 'Pages per job', text: 'A strong page for repairs, flat roofs, re-roofing and the other work you want more of.' },
+      { title: 'Honest area pages', text: 'Pages built around real local jobs, never one page copied across twenty towns.' },
+      { title: 'More reviews', text: 'A simple routine for asking every customer, with no scripts and no incentives.' },
+      { title: 'Local links', text: 'Suppliers, trade bodies and local groups that already know your firm.' },
+      { title: 'Enquiries counted', text: 'Monthly reports on calls, forms and messages, in plain English.' },
+    ],
+    deliverables: ['Roofing SEO audit', 'Google Business Profile optimisation', 'Service page improvements', 'Area page plan', 'Technical fixes', 'Review request process', 'Local link building', 'Monthly plain-English report'],
+    faqs: [
+      { q: 'Do you guarantee first place on Google for roofers?', a: 'No. Nobody controls Google\'s results, so WebyGrowth does not guarantee rankings for any roofing company. We agree the work in writing, carry it out and report on calls and enquiries each month, so you can judge whether it is paying for itself.' },
+      { q: 'Can you do roofing SEO on my existing website?', a: 'Yes. We work on WordPress, WooCommerce, Shopify and most other platforms, so many roofers can keep the website they have. If the site is too slow or limited to improve, we will show you why in the free audit before suggesting a rebuild.' },
+      { q: 'Do you work with roofers across the UK?', a: 'Yes. WebyGrowth works with roofing companies across England, Scotland, Wales and Northern Ireland, with consultations by phone, email and video call. The research and pages focus on the towns you cover and the firms you compete with there.' },
+      { q: 'Is SEO better than buying leads for a roofing company?', a: 'They do different jobs. Bought leads can bring work this week, but the same lead is often sold to several firms and stops when you stop paying. SEO takes months to build and brings enquiries addressed to you alone. Many roofers use bought leads while their SEO grows.' },
+    ],
+    related: ['roofing-website-design', 'local-seo-services', 'free-website-audit'],
+    mock: { brand: 'Summit Roofing', headline: 'Flat roof replacement in your area.', cta: 'Get a quote', hue: 14 },
+  },
+  {
+    slug: 'dental-seo',
+    kind: 'service',
+    label: 'Dental SEO',
+    icon: 'tooth',
+    metaTitle: 'Dental SEO Services UK | SEO for Dentists | WebyGrowth',
+    metaDescription:
+      'Dental SEO for UK practices. Treatment pages, Google Business Profile, reviews and reporting, written with GDC advertising guidance in mind. Free audit.',
+    eyebrow: 'SEO for dentists',
+    h1: 'Dental SEO that helps',
+    h1Accent: 'local patients find you.',
+    intro:
+      'Patients compare practices before they book. We help yours appear for the treatments you want to grow, with pages that answer their questions and respect GDC guidance.',
+    short: 'SEO for dental practices: treatment pages, Google Business Profile, reviews and clear reporting.',
+    quickAnswer:
+      'Dental SEO helps a dental practice appear on Google when local patients search for a dentist or a treatment such as implants or aligners. WebyGrowth improves treatment pages, your Google Business Profile, reviews and technical SEO, with GDC advertising guidance in mind. Movement usually takes 3 to 6 months.',
+    benefits: [
+      { title: 'Treatment pages', text: 'One clear page for each treatment you want to grow, approved by your clinicians.' },
+      { title: 'Local visibility', text: 'A complete Google Business Profile with correct hours, services and booking link.' },
+      { title: 'GDC aware', text: 'Titles and wording planned around the advertising guidance before anything goes live.' },
+      { title: 'Genuine reviews', text: 'A simple process for asking patients, and replies that never confirm who was treated.' },
+      { title: 'Technical fixes', text: 'Indexing, speed, schema and mobile problems found and corrected.' },
+      { title: 'Patient enquiries', text: 'Reports built around enquiries by treatment, not a list of keywords.' },
+    ],
+    deliverables: ['Dental SEO audit', 'Treatment page plan', 'Treatment content for your approval', 'Google Business Profile optimisation', 'Review request process', 'Technical fixes and schema', 'Local citations', 'Monthly plain-English report'],
+    faqs: [
+      { q: 'Do you guarantee new patients from dental SEO?', a: 'No. WebyGrowth does not guarantee patient numbers or rankings, because Google decides positions and patients decide who treats them. We agree the work in writing and report on enquiries every month, so your practice can see what the investment is bringing in.' },
+      { q: 'Who writes and approves the treatment pages?', a: 'WebyGrowth plans and drafts treatment pages, and a clinician at your practice checks and approves them before they go live. The practice stays responsible for clinical accuracy and for meeting GDC and advertising rules, so we build approval time into the schedule.' },
+      { q: 'Does dental SEO work for NHS and private practices?', a: 'Yes. The method suits both, but the priorities differ. Private practices usually focus on treatment pages. NHS and mixed practices also need a clear statement of whether they are taking NHS patients, because it is one of the first things people want to know.' },
+      { q: 'Can you improve our SEO without replacing our website?', a: 'Yes, in most cases. We work on WordPress and most other platforms. If your current system will not let us edit titles, add treatment pages or fix speed, we will explain that in the free audit so you can decide what to do next.' },
+    ],
+    related: ['dental-website-design', 'local-seo-services', 'free-website-audit'],
+    mock: { brand: 'Willow Dental', headline: 'Dental implants, explained clearly.', cta: 'Book a consultation', hue: 172 },
   },
   {
     slug: "free-website-audit",

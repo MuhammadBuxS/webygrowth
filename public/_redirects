@@ -6,8 +6,8 @@
 /post-sitemap.xml     /sitemap-index.xml  301
 
 # Old WordPress system URLs
-/feed                 /                   301
-/feed/                /                   301
+/feed                 /rss.xml            301
+/feed/                /rss.xml            301
 /wp-admin/*           /                   301
 /wp-login.php         /                   301
 /home                 /                   301
@@ -15,7 +15,7 @@
 
 # Short, shareable links
 /whatsapp             https://wa.me/447460610320  302
-/audit                /contact/           301
+/audit                /free-website-audit/       301
 /seo                  /seo-services/      301
 /shopify              /shopify-store-design/      301
 /wordpress            /wordpress-website-design/  301

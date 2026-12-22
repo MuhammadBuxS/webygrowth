@@ -3,8 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import SiteMock from '../components/SiteMock.astro';
 import Process from '../components/Process.astro';
-import Testimonials from '../components/Testimonials.astro';
+import ClientBase from '../components/ClientBase.astro';
 import Faq from '../components/Faq.astro';
+import DeepSections from '../components/DeepSections.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { DEEP } from '../data/niches';
 import { PAGES, SERVICES, INDUSTRIES, type ServicePage } from '../data/pages';
 import { PAGE_FAQS } from '../data/faqs';
 import { SITE, waLink, mailLink } from '../data/site';
@@ -17,7 +20,12 @@ export function getStaticPaths() {
 
 const { page } = Astro.props as { page: ServicePage };
 const url = `${SITE.url}/${page.slug}/`;
-const related = (page.kind === 'service' ? SERVICES : INDUSTRIES).filter((p) => p.slug !== page.slug).slice(0, 3);
+const deep = DEEP[page.slug];
+const siblings = (page.kind === 'service' ? SERVICES : INDUSTRIES).filter((p) => p.slug !== page.slug);
+const related = [
+  ...(page.related ?? []).map((s) => PAGES.find((p) => p.slug === s)!),
+  ...siblings.filter((p) => !page.related?.includes(p.slug)),
+].slice(0, 3);
 const pageFaqs = [...page.faqs, ...(PAGE_FAQS[page.slug] ?? [])];
 const mailSubject = `${page.label} enquiry`;
 const waMsg = `Hi WebyGrowth, I'm interested in ${page.label}. Can we discuss my project?`;
@@ -69,7 +77,7 @@ const crumbs = [
         </div>
         <div class="phero__ctas rise" style="--d:.16s">
           <a class="btn btn-wa" href={waLink(waMsg)} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> Get a quote on WhatsApp</a>
-          <a class="btn btn-ghost" href="/contact/">Send an enquiry</a>
+          <a class="btn btn-ghost" href={deep ? '#quote' : '/contact/'}>Send an enquiry</a>
         </div>
         <ul class="phero__chips rise" style="--d:.2s">
           <li><Icon name="check" size={14} stroke={2.6} /> Free consultation</li>
@@ -128,9 +136,26 @@ const crumbs = [
     </div>
   </section>
 
+  {deep && <DeepSections sections={deep} />}
+
   <Process />
-  <Testimonials />
+  <ClientBase />
   <Faq faqs={pageFaqs} title={`${page.kind === 'service' ? page.label : 'Your website'} questions.`} />
+
+  {deep && (
+    <section class="section dark quote noise" id="quote" aria-labelledby="quote-title">
+      <div class="glow" style="width:600px;height:600px;background:#2563eb;left:-240px;top:-200px;opacity:.3"></div>
+      <div class="container quote__grid">
+        <div class="quote__copy">
+          <p class="eyebrow">Free quote</p>
+          <h2 id="quote-title" class="display-md">Tell us what you need.</h2>
+          <p class="lead">We reply within one working day with honest advice and a clear next step. There is no obligation.</p>
+          <a class="btn btn-wa" href={waLink(waMsg)} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> Ask on WhatsApp</a>
+        </div>
+        <EnquiryForm heading="Get your free quote" service={page.label} />
+      </div>
+    </section>
+  )}
 
   {guides.length > 0 && (
     <section class="section guides" aria-labelledby="guides-title">
@@ -153,7 +178,7 @@ const crumbs = [
     <div class="container">
       <div class="sec-head">
         <p class="eyebrow reveal">Explore more</p>
-        <h2 id="rel-title" class="display-md reveal">{page.kind === 'service' ? 'Related services' : 'More industries we serve'}</h2>
+        <h2 id="rel-title" class="display-md reveal">{page.related || page.kind === 'service' ? 'Related services' : 'More industries we serve'}</h2>
       </div>
       <div class="rel__grid">
         {related.map((r, i) => (
@@ -172,7 +197,7 @@ const crumbs = [
 <style>
   .phero { position: relative; overflow: hidden; padding-top: clamp(130px, 15vw, 180px); padding-bottom: clamp(80px, 9vw, 120px); }
   .phero__grid { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(40px, 6vw, 80px); align-items: center; }
-  .phero__copy { display: grid; gap: 24px; justify-items: start; }
+  .phero__copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; justify-items: start; }
   .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: .85rem; color: #8a8fa3; }
   .crumbs a:hover { color: #fff; }
   .crumbs [aria-current] { color: #d7dbea; }
@@ -190,7 +215,7 @@ const crumbs = [
   .phero__badge strong { display: block; font-size: .92rem; }
   .phero__badge small { color: #9aa0b4; font-size: .78rem; }
   @keyframes bob { 50% { transform: translateY(-10px); } }
-  @media (max-width: 900px) { .phero__grid { grid-template-columns: 1fr; } .phero__badge { left: 10px; } }
+  @media (max-width: 900px) { .phero__grid { grid-template-columns: minmax(0, 1fr); } .phero__badge { left: 10px; } }
 
   .benefits { background: #fff; }
   .ben__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -208,6 +233,11 @@ const crumbs = [
   .inc__list li :global(svg) { margin-left: auto; color: var(--lime); flex-shrink: 0; }
   .inc__n { font-family: var(--font-body); font-size: .8rem; color: #6f7489; font-weight: 600; }
   @media (max-width: 900px) { .inc__grid { grid-template-columns: 1fr; } .inc__head { position: static; } }
+
+  .quote { overflow: hidden; scroll-margin-top: 60px; }
+  .quote__grid { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px, 6vw, 90px); align-items: start; }
+  .quote__copy { display: grid; gap: 22px; justify-items: start; }
+  @media (max-width: 900px) { .quote__grid { grid-template-columns: minmax(0, 1fr); } }
 
   .guides { background: #fff; }
   .guides__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }

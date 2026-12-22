@@ -20,7 +20,7 @@ the page is, because almost nobody looks past page two.
 |---|---|---|---|---|---|---|
 | 9 Dec 2026 | 3 months | 1,100 | 2 | 72.1 | 327 | Before the content build. 13 pages live. |
 | 17 Dec 2026 | 28 days | 5,380 | 2 | 51.4 | 645 | After the build. 68 pages live, 30 guides scheduled. |
-| | | | | | | |
+| 22 Dec 2026 | 28 days | 7,960 | 2 | 48.1 | 772 | Before the roofing, dental and WooCommerce page rewrite. Bing: 24 pages indexed, 1 backlink, 10 impressions. |
 | | | | | | | |
 
 **Change in roughly five weeks:** impressions up about 15× on a daily basis, average position up
