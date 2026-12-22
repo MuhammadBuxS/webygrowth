@@ -1,8 +1,10 @@
 ---
-title: "Dental Website Design: How to Attract More Private Patients"
+title: "How to Attract More Private Patients with Your Dental Website"
+metaTitle: "Attract Private Patients with Your Dental Website"
 description: "How a dental website attracts more private patients: treatment pages, fee transparency, credibility, booking flows, accessibility and local SEO."
-keyword: "dental website design"
+keyword: "attract private dental patients"
 pubDate: 2026-10-26
+updatedDate: 2026-12-22
 category: "Industry Guides"
 tags: ["Dental", "Healthcare", "Conversion"]
 relatedService: "dental-website-design"

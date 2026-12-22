@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import SiteMock from '../components/SiteMock.astro';
 import Process from '../components/Process.astro';
-import Testimonials from '../components/Testimonials.astro';
+import ClientBase from '../components/ClientBase.astro';
 import Faq from '../components/Faq.astro';
 import { SERVICES, INDUSTRIES } from '../data/pages';
 import { HOME_FAQS, SITE, waLink, mailLink } from '../data/site';
@@ -69,7 +69,7 @@ const moreIndustries = INDUSTRIES.filter((p) => !FEATURED_INDUSTRIES.includes(p.
       </div>
       <div class="float float--growth" aria-hidden="true">
         <small>Enquiries</small>
-        <strong>+182%</strong>
+        <strong>Tracked</strong>
         <svg viewBox="0 0 120 40" width="130" height="42"><defs><linearGradient id="gf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".45"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs><path d="M0 36 L15 32 L30 34 L45 26 L60 28 L75 18 L90 20 L105 9 L120 4 L120 40 L0 40Z" fill="url(#gf)"/><path d="M0 36 L15 32 L30 34 L45 26 L60 28 L75 18 L90 20 L105 9 L120 4" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div class="float float--lead" aria-hidden="true">
@@ -100,7 +100,7 @@ const moreIndustries = INDUSTRIES.filter((p) => !FEATURED_INDUSTRIES.includes(p.
         effortless to <span class="hl">get in touch.</span>
       </p>
       <div class="stats">
-        <div class="stat reveal"><strong><span data-count="182">182</span>%</strong><span>Increase in enquiries from better structure, speed &amp; SEO</span></div>
+        <div class="stat reveal"><strong><span data-count="1">1</span><small>day</small></strong><span>Enquiries answered within one working day</span></div>
         <div class="stat reveal" style="--d:.06s"><strong>2–4<small>wks</small></strong><span>Typical launch time for a small business website</span></div>
         <div class="stat reveal" style="--d:.12s"><strong><span data-count="100">100</span>%</strong><span>Mobile-first, responsive builds on every project</span></div>
         <div class="stat reveal" style="--d:.18s"><strong><span data-count="90">90</span>+</strong><span>PageSpeed performance target before we launch</span></div>
@@ -258,7 +258,7 @@ const moreIndustries = INDUSTRIES.filter((p) => !FEATURED_INDUSTRIES.includes(p.
   </section>
 
   <Process />
-  <Testimonials />
+  <ClientBase />
 
   {latestPosts.length > 0 && (
     <section class="section insights" aria-labelledby="ins-title">

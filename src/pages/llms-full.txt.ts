@@ -1,11 +1,23 @@
 import type { APIRoute } from 'astro';
-import { SITE, HOME_FAQS, PROCESS, TESTIMONIALS } from '../data/site';
+import { SITE, HOME_FAQS, PROCESS } from '../data/site';
 import { SERVICES, INDUSTRIES, PAGES } from '../data/pages';
+import { DEEP } from '../data/niches';
 import { getPosts } from '../lib/posts';
 import { LOCATIONS } from '../data/locations';
 import { KB_TOPICS, GLOSSARY } from '../data/kb';
 
 const NL = String.fromCharCode(10);
+const plain = (html: string) => html.replace(/<[^>]+>/g, '');
+
+/** The in-depth sections of the priority pages, as plain text. */
+const deepBlock = (slug: string) =>
+  (DEEP[slug] ?? []).flatMap((s) => [
+    `#### ${s.q}`,
+    ...s.paras.map(plain),
+    ...(s.table?.rows ?? []).map((r) => `- ${r.map((c, i) => `${s.table!.head[i]}: ${plain(c)}`).join('; ')}`),
+    ...(s.list ?? []).map((l) => `- ${plain(l)}`),
+    ...(s.after ? [plain(s.after)] : []),
+  ]);
 
 /**
  * llms-full.txt — the full WebyGrowth knowledge base in plain text, so AI assistants
@@ -21,6 +33,7 @@ export const GET: APIRoute = async () => {
       `Summary: ${p.quickAnswer}`,
       `Includes: ${p.deliverables.join('; ')}`,
       `Key benefits: ${p.benefits.map((b) => `${b.title} — ${b.text}`).join(' ')}`,
+      ...deepBlock(p.slug),
       `FAQs:`,
       p.faqs.map((f) => `- Q: ${f.q}${NL}  A: ${f.a}`).join(NL),
     ].join(NL)
@@ -96,10 +109,6 @@ ${GLOSSARY.map((g) => `${g.term}: ${g.definition}`).join(NL)}
 ## Common questions
 
 ${HOME_FAQS.map((f) => `Q: ${f.q}${NL}A: ${f.a}`).join(NL + NL)}
-
-## Client feedback
-
-${TESTIMONIALS.map((t) => `- "${t.quote}" — ${t.name} (${t.role})`).join(NL)}
 
 ## Guides published
 

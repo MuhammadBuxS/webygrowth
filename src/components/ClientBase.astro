@@ -1,0 +1,40 @@
+---
+/**
+ * Stands in for client reviews until approved ones are ready to publish.
+ * Add reviews only when the client is named, has approved the wording and wrote it themselves.
+ */
+import Icon from './Icon.astro';
+const POINTS = [
+  { icon: 'shield', title: 'A fixed written quote', text: 'You see the full scope and cost before any work starts.' },
+  { icon: 'clock', title: 'A reply within one working day', text: 'Every enquiry gets an answer, including when we are not the right fit.' },
+  { icon: 'layers', title: 'Training and support', text: 'We show you how to run your site and stay available after launch.' },
+];
+---
+<section class="section dark base noise" aria-labelledby="base-title">
+  <div class="glow" style="width:600px;height:600px;background:#7c3aed;right:-200px;top:0;opacity:.22"></div>
+  <div class="container">
+    <div class="sec-head split">
+      <div>
+        <p class="eyebrow reveal">Our clients</p>
+        <h2 id="base-title" class="display-lg reveal" style="--d:.05s">Built on a <span class="grad-text">strong client base.</span></h2>
+      </div>
+      <p class="lead reveal" style="--d:.1s">Small businesses trust us with their websites, stores and search visibility. Here is what every client gets.</p>
+    </div>
+    <div class="base__grid">
+      {POINTS.map((p, i) => (
+        <div class="card base__card reveal" style={`--d:${i * 0.08}s`}>
+          <span class="icon-badge"><Icon name={p.icon} /></span>
+          <h3>{p.title}</h3>
+          <p class="muted">{p.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .base { overflow: hidden; }
+  .base__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; position: relative; }
+  .base__card { display: grid; gap: 14px; align-content: start; }
+  .base__card h3 { font-size: 1.4rem; margin-top: 10px; }
+  @media (max-width: 900px) { .base__grid { grid-template-columns: 1fr; } }
+</style>

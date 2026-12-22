@@ -2,12 +2,13 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { remarkUnpublishedLinks } from './src/lib/remark-unpublished-links.mjs';
+import { lastModified } from './src/lib/last-modified.mjs';
 
 const SERVICE_PAGES = [
   'wordpress-website-design', 'woocommerce-store-design', 'shopify-store-design', 'store-migrations',
   'seo-services', 'ecommerce-website-design', 'website-redesign', 'local-seo-services', 'free-website-audit',
+  'seo-for-roofers', 'dental-seo',
 ];
-const buildDate = new Date().toISOString();
 
 export default defineConfig({
   site: 'https://webygrowth.com',
@@ -15,15 +16,16 @@ export default defineConfig({
   integrations: [
     sitemap({
       serialize(item) {
-        const path = new URL(item.url).pathname.replaceAll('/', '');
-        item.lastmod = buildDate;
+        const { pathname } = new URL(item.url);
+        const path = pathname.replaceAll('/', '');
+        item.lastmod = lastModified(pathname);
         if (path === '') {
           item.priority = 1.0;
           item.changefreq = 'weekly';
         } else if (path === 'services' || path === 'contact' || SERVICE_PAGES.includes(path)) {
           item.priority = 0.9;
           item.changefreq = 'monthly';
-        } else if (path.startsWith('webdesign') || path.endsWith('websitedesign')) {
+        } else if (path.startsWith('web-design') || path.endsWith('website-design')) {
           // Location and industry landing pages
           item.priority = 0.85;
           item.changefreq = 'monthly';
